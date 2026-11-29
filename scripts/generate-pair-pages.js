@@ -1,4 +1,5 @@
 import { getGuidesData } from './guides-data.js';
+import { getPairInsightsHtml } from './pair-insights.js';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -795,6 +796,8 @@ async function generatePages() {
             ${editorial.aboutContent}
           </div>
         </section>
+
+        ${getPairInsightsHtml(pair)}
 
         <!-- Internal Links: All Supported Pairs (Eliminates Orphan Pages) -->
         <section style="margin-top: 32px; padding: 20px; background: rgba(15, 23, 42, 0.4); border-radius: 12px; border: 1px solid #1e293b;">
