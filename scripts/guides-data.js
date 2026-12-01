@@ -3,13 +3,9 @@
 
 const BYLINE_HTML = `
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 24px; padding: 12px 16px; background: rgba(30, 41, 59, 0.5); border-radius: 8px; border: 1px solid #334155; font-size: 13px; color: #94a3b8;">
-          <span style="color: #818cf8; font-weight: 600;">Author: Marcus Vance (Senior Market Analyst)</span>
+          <span style="color: #818cf8; font-weight: 600;">By CoinRates.live Editorial Team</span>
           <span>•</span>
-          <span style="color: #34d399; font-weight: 600;">Reviewed by: Dr. Elena Rostova, PhD</span>
-          <span>•</span>
-          <span>Published: November 2026</span>
-          <span>•</span>
-          <span style="color: #fbbf24;">✓ Fact Checked</span>
+          <span>Updated: November 2026</span>
         </div>
 `;
 

@@ -1,5 +1,4 @@
 import { getGuidesData } from './guides-data.js';
-import { getPairInsightsHtml } from './pair-insights.js';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -453,8 +452,8 @@ function getPairEditorial(pair) {
     intro: `Convert ${pair.fromName} (${pair.fromSym}) to ${pair.toName} (${pair.toSym}) at real-time market rates. Current benchmark rate for 1 ${pair.fromSym} is approximately <strong>${formatRate(pair.rate)} ${pair.toSym}</strong>.`,
     aboutTitle: `Why Convert ${pair.fromSym} to ${pair.toSym} on CoinRates?`,
     aboutContent: `
-      <p>CoinRates.live streams live market depth directly from premier global liquidity books like Binance. Whether calculating fractional units or large portfolio balances, our converter provides sub-second execution estimates with zero platform fees, KYC, or registration.</p>
-      <p style="margin-top: 12px;"><strong>Real-Time Transparency:</strong> Live exchange rates refresh automatically every 25 seconds to capture rapid market shifts, giving digital asset investors and freelancers accurate conversion data 24/7.</p>
+      <p>This page pulls live ${pair.fromSym}/${pair.toSym} spot prices from public exchange order books every 25 seconds. Use it to check what your ${pair.fromName} is worth right now before placing a trade—no sign-up, no spread markup.</p>
+      <p style="margin-top: 12px;">Keep in mind that spot calculators show mid-market prices. When you actually sell or swap ${pair.fromSym} on an exchange or wallet, your final payout depends on trading fees, network gas, and local withdrawal limits.</p>
     `
   };
 }
@@ -796,8 +795,6 @@ async function generatePages() {
             ${editorial.aboutContent}
           </div>
         </section>
-
-        ${getPairInsightsHtml(pair)}
 
         <!-- Internal Links: All Supported Pairs (Eliminates Orphan Pages) -->
         <section style="margin-top: 32px; padding: 20px; background: rgba(15, 23, 42, 0.4); border-radius: 12px; border: 1px solid #1e293b;">

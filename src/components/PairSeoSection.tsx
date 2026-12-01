@@ -2,37 +2,6 @@ import React, { useState } from 'react';
 import { Currency } from '../types/crypto';
 import { ChevronDown, ChevronUp, HelpCircle, ArrowRightLeft, ShieldCheck, Zap } from 'lucide-react';
 
-const ASSET_PROFILES: Record<string, { name: string; what: string; drivers: string }> = {
-  BTC:  { name: 'Bitcoin',   what: 'the first and largest cryptocurrency, launched in 2009 with a hard cap of 21 million coins and secured by proof-of-work mining.', drivers: 'spot ETF flows, halving cycles, macro liquidity and interest-rate expectations' },
-  ETH:  { name: 'Ethereum',  what: 'the leading smart-contract network. It moved to proof-of-stake in September 2022, and EIP-1559 burns part of every transaction fee.', drivers: 'network activity, staking demand, layer-2 growth and the amount of ETH burned' },
-  SOL:  { name: 'Solana',    what: 'a high-throughput layer-1 chain that combines proof-of-stake with Proof of History, known for low fees and fast confirmation.', drivers: 'DeFi and memecoin trading volume, validator upgrades and network uptime' },
-  BNB:  { name: 'BNB',       what: 'the native token of BNB Chain, used for gas fees and exchange fee discounts, with periodic scheduled token burns.', drivers: 'exchange activity, BNB Chain usage and burn announcements' },
-  XRP:  { name: 'XRP',       what: 'the native asset of the XRP Ledger, built for fast, low-cost cross-border settlement.', drivers: 'regulatory news, payment-partner adoption and exchange liquidity' },
-  DOGE: { name: 'Dogecoin',  what: 'a proof-of-work coin created in 2013 as a joke that became one of the largest meme assets. It has no hard supply cap.', drivers: 'social-media attention, large-holder activity and broad market sentiment' },
-  ADA:  { name: 'Cardano',   what: 'a proof-of-stake layer-1 built on the Ouroboros protocol with a research-driven development approach.', drivers: 'protocol upgrades, staking participation and ecosystem growth' },
-  AVAX: { name: 'Avalanche', what: 'a layer-1 platform with a multi-chain design that lets teams launch custom subnets.', drivers: 'subnet adoption, DeFi activity and gaming or enterprise partnerships' },
-  SHIB: { name: 'Shiba Inu', what: 'an ERC-20 meme token on Ethereum with an extremely large supply, so each unit trades at a very small price.', drivers: 'community activity, token burns and Ethereum network conditions' },
-  PEPE: { name: 'Pepe',      what: 'an ERC-20 meme token launched in 2023 whose price is driven mostly by sentiment and trading volume.', drivers: 'social momentum, exchange listings and speculative flows' },
-  SUI:  { name: 'Sui',       what: 'a layer-1 chain launched in 2023 that uses the Move programming language and an object-centric data model.', drivers: 'developer adoption, token unlock schedules and DeFi total value locked' },
-  LINK: { name: 'Chainlink', what: 'a decentralized oracle network that delivers off-chain data such as price feeds to smart contracts.', drivers: 'DeFi demand for oracles, staking and new cross-chain integrations' },
-  LTC:  { name: 'Litecoin',  what: 'a proof-of-work coin launched in 2011 with faster blocks than Bitcoin and a cap of 84 million coins.', drivers: 'payment adoption, halving events and overall market direction' },
-  TRX:  { name: 'TRON',      what: 'a delegated proof-of-stake chain widely used for low-cost stablecoin transfers, especially USDT.', drivers: 'USDT transfer volume, network fees and exchange demand' },
-};
-
-const QUOTE_PROFILES: Record<string, string> = {
-  USD:  'the US dollar, the most common quote currency for crypto prices worldwide.',
-  EUR:  'the euro, quoted by exchanges serving European users, often with SEPA bank-transfer rails.',
-  GBP:  'the British pound, available on exchanges with Faster Payments support.',
-  INR:  'the Indian rupee. Local prices can differ slightly from global USD-based rates because of local liquidity, taxes and banking rails.',
-  CAD:  'the Canadian dollar, commonly used with Interac e-Transfer on Canadian exchanges.',
-  AUD:  'the Australian dollar, supported by exchanges with PayID and bank-transfer deposits.',
-  ZAR:  'the South African rand, where local exchange prices can carry a small premium or discount to global rates.',
-  IRT:  'the Iranian toman. Rates are indicative only and can differ widely between official and open-market sources.',
-  USDT: 'Tether (USDT), a stablecoin designed to track one US dollar. Its price can drift slightly from $1.00.',
-  USDC: 'USD Coin (USDC), a stablecoin designed to track one US dollar and backed by cash and short-term treasuries.',
-  BTC:  'Bitcoin, which makes this a crypto-to-crypto ratio rather than a fiat price.',
-};
-
 interface PairSeoSectionProps {
   fromCurrency: Currency;
   toCurrency: Currency;
@@ -40,11 +9,6 @@ interface PairSeoSectionProps {
 
 export const PairSeoSection: React.FC<PairSeoSectionProps> = ({ fromCurrency, toCurrency }) => {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-
-  const fromSym = fromCurrency.symbol.toUpperCase();
-  const toSym = toCurrency.symbol.toUpperCase();
-  const assetInfo = ASSET_PROFILES[fromSym];
-  const quoteInfo = QUOTE_PROFILES[toSym] || `${toCurrency.name}.`;
 
   // Live real-time rate calculated from state
   const liveRate = toCurrency.priceUsd > 0 ? fromCurrency.priceUsd / toCurrency.priceUsd : 1;
@@ -288,54 +252,6 @@ export const PairSeoSection: React.FC<PairSeoSectionProps> = ({ fromCurrency, to
         </div>
       </div>
 
-      {/* Pair Market Insights & Educational Guidance */}
-      {assetInfo && (
-        <div className="glass-panel rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-2xl space-y-6 text-slate-300">
-          <div className="border-b border-slate-800/80 pb-4">
-            <h2 className="text-xl sm:text-2xl font-black text-white">
-              Understanding {fromCurrency.symbol} and {toCurrency.symbol}
-            </h2>
-            <div className="text-xs sm:text-sm text-slate-400 mt-2 space-y-2 leading-relaxed">
-              <p>
-                <strong className="text-slate-200">{assetInfo.name} ({fromCurrency.symbol})</strong> is {assetInfo.what} Its price against {toCurrency.symbol} is mostly influenced by {assetInfo.drivers}.
-              </p>
-              <p>
-                <strong className="text-slate-200">{toCurrency.symbol}</strong> is {quoteInfo}
-              </p>
-              <p>
-                {fromCurrency.type === 'crypto' && toCurrency.type === 'crypto'
-                  ? `Because both sides of ${fromCurrency.symbol}/${toCurrency.symbol} are crypto assets, this ratio shows relative strength rather than a dollar price. A rising ${fromCurrency.symbol}/${toCurrency.symbol} ratio means ${fromCurrency.symbol} is outperforming ${toCurrency.symbol}.`
-                  : `A ${fromCurrency.symbol} to ${toCurrency.symbol} price is a spot reference. Actual proceeds on an exchange or bank depend on order-book depth, trading fees, the spread and any withdrawal fee.`}
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <h3 className="font-bold text-sm sm:text-base text-white">
-              How this {fromCurrency.symbol}/{toCurrency.symbol} rate is calculated
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              The converter uses market prices from public exchange order books, refreshed about every 25 seconds. Crypto-to-fiat results are derived from a USD price multiplied by a fiat exchange rate. Quick tables above use the same rate, so every row scales linearly with the amount.
-            </p>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              These figures are informational mid-market references. They do not include exchange fees, network fees or spreads, and they are not an offer to trade. See our <a href="/about" className="text-indigo-400 hover:underline">methodology</a> and <a href="/disclaimer" className="text-indigo-400 hover:underline">risk disclaimer</a>.
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <h3 className="font-bold text-sm sm:text-base text-white">
-              Before you convert {fromCurrency.symbol} to {toCurrency.symbol}
-            </h3>
-            <ul className="text-xs sm:text-sm text-slate-400 list-disc list-inside space-y-1.5 leading-relaxed">
-              <li>Compare the final amount you receive after fees on at least two platforms, not just the headline rate.</li>
-              <li>Check the network or withdrawal fee, which is often a fixed amount and matters more on small conversions.</li>
-              <li>Crypto prices move 24/7. Large conversions can slip from the quoted rate while the order fills.</li>
-              <li>Converting or selling crypto may be a taxable event in your country. Read our <a href="/guides/crypto-tax-guide-conversions" className="text-indigo-400 hover:underline">tax guide</a> and consult a qualified professional.</li>
-            </ul>
-          </div>
-        </div>
-      )}
-
       {/* Value Proposition Box */}
       <div className="p-6 rounded-2xl bg-slate-900/30 border border-slate-800 space-y-3 text-xs sm:text-sm text-slate-400 leading-relaxed">
         <h3 className="font-bold text-base text-white flex items-center gap-2">
@@ -343,7 +259,7 @@ export const PairSeoSection: React.FC<PairSeoSectionProps> = ({ fromCurrency, to
           <span>Why Convert {fromCurrency.symbol} to {toCurrency.symbol} on CoinRates.live?</span>
         </h3>
         <p>
-          Unlike retail brokers that quietly embed 2% to 4% markups into conversion spreads, CoinRates.live streams unfiltered spot ticker benchmarks directly from global exchanges. Whether calculating high-volume trades or micro-conversions, your figures reflect true market clearing prices with zero registration and zero hidden fees.
+          Many retail apps build a 2% to 4% spread into their "zero-fee" conversion quotes. CoinRates.live shows the raw spot rate from public exchange order books so you can check the real market value of {fromCurrency.symbol} to {toCurrency.symbol} before you trade—with no sign-up required.
         </p>
       </div>
 
