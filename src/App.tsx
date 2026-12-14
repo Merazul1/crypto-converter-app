@@ -233,10 +233,17 @@ export const App: React.FC = () => {
     try {
       const pairSlug = `${fromCurrency.symbol.toLowerCase()}-to-${toCurrency.symbol.toLowerCase()}`;
       const pairPath = `/convert/${pairSlug}`;
+      const pathMatch = currentPath.match(/(?:convert\/)?([a-z0-9]+)-to-([a-z0-9]+)/i);
+      const urlHasUnknownSymbol = Boolean(
+        pathMatch && (
+          !currencies.some((c) => c.symbol === pathMatch[1].toUpperCase()) ||
+          !currencies.some((c) => c.symbol === pathMatch[2].toUpperCase())
+        )
+      );
 
-      if (isPairPage) {
+      if (isPairPage && !urlHasUnknownSymbol) {
         window.history.replaceState({}, '', pairPath);
-      } else if (window.location.search) {
+      } else if (!isPairPage && window.location.search) {
         const url = new URL(window.location.href);
         url.searchParams.set('from', fromCurrency.symbol);
         url.searchParams.set('to', toCurrency.symbol);
@@ -330,7 +337,9 @@ export const App: React.FC = () => {
         pageDesc = `Convert ${fromCurrency.symbol} to ${toCurrency.symbol} at real-time market rates. Live price charts, zero fees, and instant crypto calculator on CoinRates.live.`;
       }
 
-      const canonicalUrl = isPairPage ? `https://www.coinrates.live/convert/${pairSlug}` : 'https://www.coinrates.live/';
+      const canonicalUrl = isPairPage
+        ? `https://www.coinrates.live${urlHasUnknownSymbol ? currentPath : pairPath}`
+        : 'https://www.coinrates.live/';
 
       document.title = pageTitle;
       updateMetaTag('meta[name="title"]', 'content', pageTitle);

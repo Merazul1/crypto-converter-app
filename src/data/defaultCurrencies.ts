@@ -480,6 +480,26 @@ export const INITIAL_CURRENCIES: Currency[] = [
     change24h: -0.18,
     decimals: 2,
     popular: false,
+  },
+  {
+    id: 'zar',
+    symbol: 'ZAR',
+    name: 'South African Rand',
+    type: 'fiat',
+    priceUsd: 0.055, // ~18.18 ZAR per USD (auto-updated via open.er-api.com)
+    change24h: -0.10,
+    decimals: 2,
+    popular: false,
+  },
+  {
+    id: 'irt',
+    symbol: 'IRT',
+    name: 'Iranian Toman',
+    type: 'fiat',
+    priceUsd: 0.000015, // ~66,667 IRT per USD
+    change24h: 0.00,
+    decimals: 2,
+    popular: false,
   }
 ];
 
