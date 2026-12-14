@@ -1,0 +1,27 @@
+# CoinRates.live
+
+> Real-time fiat-to-crypto exchange rates and free cryptocurrency converter with live Binance and global FX market feeds, interactive price charts, Ethereum gas tracker, and zero platform fees.
+
+## Core Tools
+- [Live Crypto Converter](https://www.coinrates.live/): Instant 2-way conversion between Bitcoin (BTC), Ethereum (ETH), Solana (SOL), Dogecoin (DOGE), XRP, and 50+ fiat currencies.
+- [BTC to USD](https://www.coinrates.live/convert/btc-to-usd): Live Bitcoin to US Dollar exchange rate and calculator.
+- [ETH to USD](https://www.coinrates.live/convert/eth-to-usd): Live Ethereum to US Dollar exchange rate and calculator.
+- [SOL to USD](https://www.coinrates.live/convert/sol-to-usd): Live Solana to US Dollar exchange rate and calculator.
+- [DOGE to USD](https://www.coinrates.live/convert/doge-to-usd): Live Dogecoin to US Dollar exchange rate and calculator.
+- [BTC to ZAR](https://www.coinrates.live/convert/btc-to-zar): Live Bitcoin to South African Rand exchange rate and calculator.
+- [BTC to IRT](https://www.coinrates.live/convert/btc-to-irt): Live Bitcoin to Iranian Toman exchange rate and calculator.
+
+## Educational Guides
+- [Crypto Market Guides](https://www.coinrates.live/guides): Complete index of cryptocurrency rate and fee guides.
+- [How Crypto Exchange Rates Are Determined](https://www.coinrates.live/guides/how-crypto-exchange-rates-work): Order books, bid-ask spreads, and arbitrage.
+- [Safest Way to Convert BTC to USD](https://www.coinrates.live/guides/fiat-to-crypto-conversion-guide): Comparing regulated exchanges, OTC desks, and P2P escrow.
+- [Market Cap vs. 24h Trading Volume](https://www.coinrates.live/guides/crypto-market-cap-vs-volume): Evaluating circulating supply and liquidity depth.
+- [Understanding Ethereum Gas Fees](https://www.coinrates.live/guides/understanding-ethereum-gas-fees): Gwei, EIP-1559 base fee burning, and Layer-2 rollups.
+- [Crypto Tax Guide](https://www.coinrates.live/guides/crypto-tax-guide-conversions): Capital gains rules on crypto-to-fiat conversions and token swaps.
+- [CEX vs. DEX Comparison](https://www.coinrates.live/guides/cex-vs-dex-exchange-comparison): Custody, order books vs. AMMs, and slippage.
+- [Understanding Stablecoins](https://www.coinrates.live/guides/understanding-stablecoins-pegs): Fiat-backed vs. algorithmic peg mechanics.
+- [Crypto Transaction Fees & Spreads](https://www.coinrates.live/guides/crypto-transaction-fees-and-spreads): Network gas, maker/taker fees, and hidden spreads.
+
+## Site Info
+- [About CoinRates](https://www.coinrates.live/about)
+- [Sitemap](https://www.coinrates.live/sitemap.xml)
