@@ -390,9 +390,9 @@ async function generatePages() {
           "description": page.desc,
           "image": "https://www.coinrates.live/producthunt-gallery-1.png",
           "author": {
-            "@type": "Organization",
-            "name": "CoinRates.live",
-            "url": "https://www.coinrates.live/"
+            "@type": "Person",
+            "name": "Merazul Khan",
+            "url": "https://www.coinrates.live/about"
           },
           "publisher": {
             "@type": "Organization",
@@ -520,6 +520,11 @@ async function generatePages() {
           "description": metaDesc,
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "All",
+          "author": {
+            "@type": "Person",
+            "name": "Merazul Khan",
+            "url": "https://www.coinrates.live/about"
+          },
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
         },
         {
