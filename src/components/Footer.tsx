@@ -112,6 +112,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   Terms of Service
                 </a>
                 <span>•</span>
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new Event('coinrates-open-consent'))}
+                  className="text-slate-400 hover:text-indigo-400 underline underline-offset-2 transition"
+                >
+                  Ad and cookie choices
+                </button>
+                <span>•</span>
                 <a
                   href="/disclaimer"
                   onClick={(e) => handleLink(e, '/disclaimer')}

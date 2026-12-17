@@ -16,6 +16,8 @@ import { SavedPairs } from './components/SavedPairs';
 import { SeoContent } from './components/SeoContent';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
+import { ConsentBanner } from './components/ConsentBanner';
+import { getPairPageCopy } from '../shared/pairEditorials.js';
 import { StaticPage, StaticPageKey } from './components/StaticPages';
 import { PairSeoSection } from './components/PairSeoSection';
 import { Zap, TrendingUp, ShieldCheck, Sparkles } from 'lucide-react';
@@ -220,6 +222,7 @@ export const App: React.FC = () => {
       document.title = title;
       updateMetaTag('meta[name="title"]', 'content', title);
       updateMetaTag('meta[name="description"]', 'content', desc);
+      updateMetaTag('meta[name="robots"]', 'content', 'index,follow');
       updateMetaTag('link[rel="canonical"]', 'href', canonical);
       updateMetaTag('meta[property="og:url"]', 'content', canonical);
       updateMetaTag('meta[property="og:title"]', 'content', title);
@@ -250,91 +253,23 @@ export const App: React.FC = () => {
         window.history.replaceState({}, '', url.toString());
       }
 
-      // High-impact pairs with live price in title (strictly 50-60 chars)
-      let pageTitle = '';
       const fromSym = fromCurrency.symbol.toUpperCase();
       const toSym = toCurrency.symbol.toUpperCase();
       const liveRate = toCurrency.priceUsd > 0 ? fromCurrency.priceUsd / toCurrency.priceUsd : 1;
+      const pairCopy = isPairPage ? getPairPageCopy(fromSym, toSym, liveRate) : null;
+
+      let pageTitle = '';
+      let pageDesc = '';
 
       if (!isPairPage) {
         pageTitle = 'CoinRates: Fiat-to-Crypto Exchange Rates & Converter';
-      } else if (fromSym === 'SOL' && toSym === 'USD') {
-        const formatted = liveRate >= 1000 ? Math.round(liveRate).toLocaleString() : Math.round(liveRate);
-        pageTitle = `SOL to USD: $${formatted} Live Solana Rate & Chart | CoinRates`;
-        if (pageTitle.length < 50) {
-          pageTitle = `SOL to USD: $${liveRate.toFixed(2)} Live Solana Rate & Chart | CoinRates`;
-        }
-        if (pageTitle.length > 60) {
-          pageTitle = `SOL to USD: $${formatted} Live Solana Price & Rate | CoinRates`;
-        }
-      } else if (fromSym === 'ETH' && toSym === 'BTC') {
-        const formatted = liveRate < 0.01 ? liveRate.toFixed(4) : liveRate.toFixed(3);
-        pageTitle = `ETH to BTC: ${formatted} BTC Live Exchange Rate | CoinRates`;
-        if (pageTitle.length < 50) {
-          pageTitle = `ETH to BTC: ${liveRate.toFixed(4)} BTC Live Exchange Rate | CoinRates`;
-        }
-        if (pageTitle.length > 60) {
-          pageTitle = `ETH to BTC: ${formatted} BTC Live Rate & Chart | CoinRates`;
-        }
-      } else if (fromSym === 'DOGE' && toSym === 'USD') {
-        const formatted = liveRate < 1 ? liveRate.toFixed(3) : liveRate.toFixed(2);
-        pageTitle = `DOGE to USD: $${formatted} Live Dogecoin Converter | CoinRates`;
-        if (pageTitle.length < 50) {
-          pageTitle = `DOGE to USD: $${formatted} Live Dogecoin Rate & Chart | CoinRates`;
-        }
-        if (pageTitle.length > 60) {
-          pageTitle = `DOGE to USD: $${formatted} Live Doge Converter | CoinRates`;
-        }
-      } else if (fromSym === 'DOGE' && toSym === 'USDT') {
-        const formatted = liveRate < 1 ? liveRate.toFixed(3) : liveRate.toFixed(2);
-        pageTitle = `DOGE to USDT: ${formatted} USDT Live Exchange Rate | CoinRates`;
-        if (pageTitle.length < 50) {
-          pageTitle = `DOGE to USDT: ${formatted} USDT Live Dogecoin Rate | CoinRates`;
-        }
-        if (pageTitle.length > 60) {
-          pageTitle = `DOGE to USDT: ${formatted} USDT Live Rate | CoinRates`;
-        }
-      } else if (fromSym === 'DOGE' && toSym === 'USDC') {
-        pageTitle = 'DOGE to USDC: Live Dogecoin to USDC Rate | CoinRates';
-      } else if (fromSym === 'BTC' && toSym === 'ZAR') {
-        pageTitle = 'BTC to ZAR: Live Bitcoin to South Africa Rand | CoinRates';
-      } else if (fromSym === 'BTC' && toSym === 'IRT') {
-        pageTitle = 'BTC to IRT: Live Bitcoin to Iranian Toman Rate | CoinRates';
-      } else if (fromSym === 'BTC' && toSym === 'CAD') {
-        pageTitle = 'BTC to CAD: Live Bitcoin to Canadian Dollar | CoinRates';
-      } else if (fromSym === 'BTC' && toSym === 'AUD') {
-        pageTitle = 'BTC to AUD: Live Bitcoin to Australian Dollar | CoinRates';
-      } else if (fromSym === 'BTC' && toSym === 'INR') {
-        pageTitle = 'BTC to INR: Live Bitcoin to Indian Rupee Rate | CoinRates';
-      } else if (fromSym === 'BTC' && toSym === 'USD') {
-        pageTitle = 'BTC to USD: Live Bitcoin to US Dollar Rate | CoinRates';
-      } else if (fromSym === 'ETH' && toSym === 'USD') {
-        pageTitle = 'ETH to USD: Live Ethereum to US Dollar Rate | CoinRates';
+        pageDesc = 'Track live crypto currencies exchange rates and real-time fiat-to-crypto prices. Free instant BTC to USD calculator with 0% fees on CoinRates.live.';
+      } else if (pairCopy) {
+        pageTitle = pairCopy.title;
+        pageDesc = pairCopy.description;
       } else {
-        pageTitle = `${fromCurrency.symbol} to ${toCurrency.symbol}: Live ${fromCurrency.name} to ${toCurrency.name} | CoinRates`;
-        if (pageTitle.length > 60) {
-          pageTitle = `${fromCurrency.symbol} to ${toCurrency.symbol}: Live ${fromCurrency.name} Rate & Chart | CoinRates`;
-        }
-        if (pageTitle.length > 60) {
-          pageTitle = `${fromCurrency.symbol} to ${toCurrency.symbol}: Live ${fromCurrency.symbol}/${toCurrency.symbol} Rate & Chart | CoinRates`;
-        }
-        if (pageTitle.length < 50) {
-          pageTitle = `${fromCurrency.symbol} to ${toCurrency.symbol}: Live ${fromCurrency.name} Rate & Chart | CoinRates`;
-        }
-        if (pageTitle.length < 50) {
-          pageTitle = `${fromCurrency.symbol} to ${toCurrency.symbol}: Live ${fromCurrency.name} Price & Calculator | CoinRates`;
-        }
-        if (pageTitle.length > 60) {
-          pageTitle = `${fromCurrency.symbol} to ${toCurrency.symbol}: Live ${fromCurrency.symbol}/${toCurrency.symbol} Rate & Chart | CoinRates`;
-        }
-      }
-
-      // Description strictly between 120 and 155 chars
-      let pageDesc = isPairPage
-        ? `Convert ${fromCurrency.name} (${fromCurrency.symbol}) to ${toCurrency.name} (${toCurrency.symbol}) at real-time market rates. Live price charts, zero fees, and calculator on CoinRates.live.`
-        : 'Track live crypto currencies exchange rates and real-time fiat-to-crypto prices. Free instant BTC to USD calculator with 0% fees on CoinRates.live.';
-      if (pageDesc.length > 155) {
-        pageDesc = `Convert ${fromCurrency.symbol} to ${toCurrency.symbol} at real-time market rates. Live price charts, zero fees, and instant crypto calculator on CoinRates.live.`;
+        pageTitle = `${fromSym} to ${toSym} calculator | CoinRates`;
+        pageDesc = `Live ${fromSym} to ${toSym} calculator on CoinRates.live. This pair is not a standalone article.`;
       }
 
       const canonicalUrl = isPairPage
@@ -344,6 +279,7 @@ export const App: React.FC = () => {
       document.title = pageTitle;
       updateMetaTag('meta[name="title"]', 'content', pageTitle);
       updateMetaTag('meta[name="description"]', 'content', pageDesc);
+      updateMetaTag('meta[name="robots"]', 'content', !isPairPage || pairCopy ? 'index,follow' : 'noindex,follow');
       updateMetaTag('link[rel="canonical"]', 'href', canonicalUrl);
       updateMetaTag('meta[property="og:url"]', 'content', canonicalUrl);
       updateMetaTag('meta[property="og:title"]', 'content', pageTitle);
@@ -711,20 +647,21 @@ export const App: React.FC = () => {
             />
           </section>
 
-          {/* EDUCATIONAL SEO CONTENT & GUIDE */}
-          <section id="guide-section">
-            <SeoContent />
-          </section>
-
-          {/* FAQ ACCORDION */}
-          <section id="faq-section">
-            <FaqSection />
-          </section>
+          {!isPairPage && (
+            <>
+              <section id="guide-section">
+                <SeoContent />
+              </section>
+              <section id="faq-section">
+                <FaqSection />
+              </section>
+            </>
+          )}
         </main>
       )}
 
-      {/* Footer */}
       <Footer onNavigate={handleNavigate} />
+      <ConsentBanner />
     </div>
   );
 };

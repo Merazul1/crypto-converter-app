@@ -1,4 +1,5 @@
 import { getGuidesData } from './guides-data.js';
+import { getPairPageCopy } from '../shared/pairEditorials.js';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -145,9 +146,9 @@ const STATIC_EDITORIAL_PAGES = [
       <article style="max-width: 860px; margin: 40px auto; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #cbd5e1;">
         <nav style="font-size: 13px; margin-bottom: 20px;"><a href="https://www.coinrates.live/" style="color: #818cf8;">← Back to Live Converter</a></nav>
         <h1 style="color: #f8fafc; font-size: 32px; margin-bottom: 16px;">About CoinRates.live</h1>
-        <p style="font-size: 16px;"><strong>CoinRates.live</strong> is an independent, free, real-time cryptocurrency conversion and exchange rate platform. Our mission is to provide cryptocurrency traders, Web3 developers, global freelancers, and digital currency investors with instantaneous, accurate, and completely transparent financial conversion tools without mandatory registrations, paid subscriptions, or intrusive popups.</p>
+        <p style="font-size: 16px;"><strong>CoinRates.live</strong> is an independent, free, real-time cryptocurrency conversion and exchange rate platform. It is published by <strong>Merazul Khan</strong>. Questions go to <a href="mailto:support@coinrates.live" style="color: #818cf8;">support@coinrates.live</a>. The site does not hold funds or arrange trades.</p>
         <h2 style="color: #f8fafc; font-size: 22px; margin-top: 28px;">Our Market Data Methodology</h2>
-        <p>Unlike static calculators that cache prices once every few hours, CoinRates.live streams live market prices continuously from premier global liquidity order books (including Binance REST and WebSocket endpoints) and decentralized FX benchmarks. Prices refresh automatically every 25 seconds to capture volatile micro-swings across Bitcoin (BTC), Ethereum (ETH), Solana (SOL), and over 50 global fiat currencies.</p>
+        <p>Crypto prices come from the public Binance 24-hour ticker, quoted in USDT. Fiat crosses use a public USD exchange-rate feed. A pair such as BTC/EUR is the bitcoin dollar price divided by the euro dollar price. Figures refresh about every 25 seconds and are mid-market references, not tradable bids.</p>
         <h2 style="color: #f8fafc; font-size: 22px; margin-top: 28px;">Editorial & Integrity Standards</h2>
         <p>CoinRates.live does not provide financial or investment advice. All rates, calculations, sparkline charts, and market metrics are generated algorithmically for educational and informational utility. We maintain strict editorial independence and do not manipulate conversion rates for third-party sponsors.</p>
 ${SHARED_FOOTER}
@@ -182,6 +183,8 @@ ${SHARED_FOOTER}
         <nav style="font-size: 13px; margin-bottom: 20px;"><a href="https://www.coinrates.live/" style="color: #818cf8;">← Back to Live Converter</a></nav>
         <h1 style="color: #f8fafc; font-size: 32px; margin-bottom: 16px;">Privacy Policy</h1>
         <p>At <strong>CoinRates.live</strong>, accessible from https://www.coinrates.live, the privacy of our visitors is of paramount importance to us. This Privacy Policy outlines the types of personal information collected by CoinRates.live and how it is used.</p>
+        <h2 style="color: #f8fafc; font-size: 22px; margin-top: 28px;">Your cookie choice</h2>
+        <p>A banner asks you to allow or refuse advertising and analytics cookies. Until you choose Allow, Google Consent Mode keeps ad storage, ad personalization, and analytics storage off. You can reopen that choice from the footer.</p>
         <h2 style="color: #f8fafc; font-size: 22px; margin-top: 28px;">Cookies, Web Beacons & Google AdSense</h2>
         <p>Google, as a third-party vendor, uses cookies to serve ads on CoinRates.live. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to CoinRates.live and other sites across the internet. Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" style="color: #818cf8;">Google Ads Settings</a> and the <a href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer" style="color: #818cf8;">DAA WebChoices Tool</a>.</p>
         <h2 style="color: #f8fafc; font-size: 22px; margin-top: 28px;">Log Files & Analytics</h2>
@@ -317,147 +320,6 @@ function getPairMetaDesc(pair) {
 }
 
 // =========================================================================
-// PAIR-SPECIFIC EDITORIAL PROVIDER (ELIMINATES 70% DUPLICATION)
-// =========================================================================
-function getPairEditorial(pair) {
-  if (pair.fromSym === 'SOL' && pair.toSym === 'USD') {
-    return {
-      h1: 'SOL to USD Converter - Live Solana Exchange Rate',
-      intro: `Convert Solana (SOL) to US Dollar (USD) at live exchange rates updated every 25 seconds. Benchmark spot rate for 1 SOL is approximately <strong>${formatRate(pair.rate)} USD</strong>.`,
-      aboutTitle: 'Solana (SOL) to USD Market Dynamics & 40 SOL Calculations',
-      aboutContent: `
-        <p>Solana is a high-speed Layer 1 blockchain engineered for high-throughput decentralized applications, featuring Proof of History (PoH) and Proof of Stake (PoS) consensus capable of processing over 65,000 transactions per second with sub-second settlement.</p>
-        <p style="margin-top: 12px;"><strong>24h Market Mechanics:</strong> The SOL/USD trading pair is among the top 5 most liquid cryptocurrency markets globally, with billions in daily volume across Binance, Coinbase, and Kraken. Intraday price movements reflect decentralized exchange (DEX) activity on Raydium and Orca, developer adoption, and macro crypto market momentum.</p>
-        
-        <h3 style="color: #f8fafc; font-size: 18px; margin-top: 20px;">40 SOL to USD: Current Market Value</h3>
-        <p style="margin-top: 8px;">At current market rates, <strong>40 SOL</strong> converts to approximately <strong>$${(40 * pair.rate).toLocaleString('en-US', { maximumFractionDigits: 2 })} USD</strong>. Check our instant multi-amount table above for real-time calculations from 0.01 to 500 SOL with zero platform fees.</p>
-
-        <p style="margin-top: 12px;"><strong>Purchasing Power Analysis:</strong> At current market rates, $100 USD purchases approximately <strong>${(100 / pair.rate).toFixed(3)} SOL</strong>, while $500 USD converts to ~<strong>${(500 / pair.rate).toFixed(3)} SOL</strong>. Our free converter supports precision calculations for micro-transactions (0.01, 0.02, 0.04, 0.1 SOL) and larger holdings up to 500+ SOL with zero platform fees.</p>
-      `
-    };
-  }
-  if (pair.fromSym === 'ETH' && pair.toSym === 'BTC') {
-    return {
-      h1: 'ETH to BTC Converter - Live Ethereum to Bitcoin Rate',
-      intro: `Track the real-time Ethereum to Bitcoin (ETH/BTC) ratio. 1 ETH currently converts to approximately <strong>${pair.rate.toFixed(4)} BTC</strong> (approximately ${Math.round(pair.rate * 100000000).toLocaleString()} Satoshis).`,
-      aboutTitle: 'Understanding the ETH/BTC Ratio & Crypto Market Cycles',
-      aboutContent: `
-        <p>The ETH/BTC exchange rate is the digital asset industry's primary barometer for measuring relative market strength between smart contract infrastructure (Ethereum) and sovereign digital gold (Bitcoin).</p>
-        
-        <h3 style="color: #f8fafc; font-size: 18px; margin-top: 20px;">1 ETH to BTC: Current Exchange Ratio</h3>
-        <p style="margin-top: 8px;">Right now, <strong>1 ETH to BTC</strong> trades at approximately <strong>${pair.rate.toFixed(4)} BTC</strong> (or ~${Math.round(pair.rate * 100000000).toLocaleString()} Satoshis). The ETH/BTC ratio is the primary indicator traders monitor to gauge altcoin strength against Bitcoin.</p>
-
-        <h3 style="color: #f8fafc; font-size: 18px; margin-top: 20px;">5 ETH to BTC: Conversion Benchmark</h3>
-        <p style="margin-top: 8px;">At current spot rates, <strong>5 ETH to BTC</strong> equals approximately <strong>${(5 * pair.rate).toFixed(4)} BTC</strong>. Our live converter streams order book midpoints directly from Binance with zero markup.</p>
-
-        <p style="margin-top: 12px;"><strong>Market Cycle Indicator:</strong> Historically oscillating between 0.025 and 0.080 BTC per ETH, the ETH/BTC pair is heavily monitored by institutional desks to detect the onset of 'Altseason'. When ETH gains strength against BTC, capital typically rotates outward into Layer 1 and Layer 2 ecosystems.</p>
-        <p style="margin-top: 12px;"><strong>Multi-Unit Denominations:</strong> Popular conversion benchmarks: <strong>5 ETH</strong> converts to approximately <strong>${(5 * pair.rate).toFixed(4)} BTC</strong>, <strong>10 ETH</strong> equals ~<strong>${(10 * pair.rate).toFixed(4)} BTC</strong>, and <strong>100 ETH</strong> equals ~<strong>${(100 * pair.rate).toFixed(3)} BTC</strong>. CoinRates streams order book midpoints directly from Binance, avoiding retail broker slippage.</p>
-      `
-    };
-  }
-  if (pair.fromSym === 'DOGE' && pair.toSym === 'USD') {
-    return {
-      h1: 'DOGE to USD Converter - Live Dogecoin Exchange Rate',
-      intro: `Convert Dogecoin (DOGE) to US Dollar (USD) at live exchange rates. Current spot price for 1 DOGE is approximately <strong>${formatRate(pair.rate)} USD</strong>.`,
-      aboutTitle: 'Dogecoin (DOGE) to USD Market Liquidity & Tokenomics',
-      aboutContent: `
-        <p>Dogecoin is the original peer-to-peer decentralized cryptocurrency created as an accessible payment network, utilizing Scrypt Proof of Work with 1-minute block confirmation times.</p>
-        <p style="margin-top: 12px;"><strong>Volatility & Liquidity:</strong> DOGE/USD is supported by massive spot and derivatives liquidity worldwide. Price action is driven by community adoption, payment processor integration, and cross-border tipping demand.</p>
-        <p style="margin-top: 12px;"><strong>Purchasing Power Breakdown:</strong> At current spot rates, $100 USD buys approximately <strong>${Math.round(100 / pair.rate).toLocaleString()} DOGE</strong>, while $500 USD converts to approximately <strong>${Math.round(500 / pair.rate).toLocaleString()} DOGE</strong>. Use our instant table to calculate conversions for 100, 500, 1,000, and 10,000 DOGE without signup.</p>
-      `
-    };
-  }
-  if (pair.fromSym === 'DOGE' && pair.toSym === 'USDT') {
-    return {
-      h1: 'DOGE to USDT Converter - Live Dogecoin to Tether Rate',
-      intro: `Convert Dogecoin (DOGE) to Tether (USDT) at live market rates. 1 DOGE trades at approximately <strong>${pair.rate} USDT</strong> with zero trading fees on CoinRates.live.`,
-      aboutTitle: 'DOGE/USDT Market Depth & Tron USDTRX Trading Note',
-      aboutContent: `
-        <p>DOGE/USDT is the single largest trading pair for Dogecoin worldwide, enabling traders to lock in dollar-denominated profits into the Tether stablecoin without exiting to traditional banking rails.</p>
-        
-        <h3 style="color: #f8fafc; font-size: 18px; margin-top: 20px;">100 DOGE to USDT: Live Conversion Value</h3>
-        <p style="margin-top: 8px;">At current spot rates, <strong>100 DOGE to USDT</strong> converts to approximately <strong>${(100 * pair.rate).toFixed(2)} USDT</strong>. On the Tron blockchain, this pair trades seamlessly as USDTRX (TRC-20 USDT) with ultra-low network gas fees.</p>
-
-        <p style="margin-top: 12px; background: rgba(30, 41, 59, 0.7); padding: 14px; border-radius: 8px; border-left: 3px solid #10b981;">
-          <strong>Tron USDTRX Ticker Note:</strong> On the TRON blockchain, USDT is commonly identified by the contract ticker <strong>USDTRX</strong> (TRC-20 USDT). If you are searching for 'doge to usd trx' or 'exchange doge to usdtrx', the exchange rate is 1:1 identical to DOGE/USDT, settled with negligible network fees on Tron.
-        </p>
-        <p style="margin-top: 12px;"><strong>Trading Benchmarks:</strong> 100 DOGE converts to approximately <strong>${(100 * pair.rate).toFixed(2)} USDT</strong>, 1,000 DOGE equals ~<strong>${(1000 * pair.rate).toFixed(2)} USDT</strong>, and 10,000 DOGE yields ~<strong>${(10000 * pair.rate).toFixed(2)} USDT</strong>.</p>
-      `
-    };
-  }
-  if (pair.fromSym === 'DOGE' && pair.toSym === 'USDC') {
-    return {
-      h1: 'DOGE to USDC Converter - Live Dogecoin to USDC Rate',
-      intro: `Convert Dogecoin (DOGE) to USD Coin (USDC) with zero fees. 1 DOGE trades at approximately <strong>${pair.rate} USDC</strong> backed 100% by US cash reserves.`,
-      aboutTitle: 'Why Trade Dogecoin Against Regulated USD Coin (USDC)?',
-      aboutContent: `
-        <p>Converting DOGE to USDC gives crypto traders a transparent, institutional-grade dollar off-ramp. Issued by Circle, USDC maintains strict 1:1 dollar parity backed exclusively by short-dated US Treasury bills and cash held at regulated financial institutions.</p>
-        <p style="margin-top: 12px;"><strong>Security & Attestations:</strong> Monthly third-party accounting attestations guarantee dollar solvency. Convert your Dogecoin holdings to USDC to de-risk market swings while keeping funds on-chain for rapid decentralized deployment.</p>
-      `
-    };
-  }
-  if (pair.fromSym === 'BTC' && pair.toSym === 'ZAR') {
-    return {
-      h1: 'BTC to ZAR Converter - Live Bitcoin to South Africa Rand',
-      intro: `Convert Bitcoin (BTC) to South African Rand (ZAR) at live exchange rates. Current benchmark rate for 1 BTC is approximately <strong style="color: #38bdf8;">R ${formatRate(pair.rate)} ZAR</strong>.`,
-      aboutTitle: 'Bitcoin Adoption in South Africa & FSCA Regulatory Context',
-      aboutContent: `
-        <p>South Africa represents one of the fastest-growing digital asset economies in the world, with crypto asset service providers regulated under the Financial Sector Conduct Authority (FSCA).</p>
-        <p style="margin-top: 12px;"><strong>Local Liquidity & Order Books:</strong> Bitcoin to South African Rand trades heavily on major domestic exchanges including Luno and VALR, as well as global platforms like Binance. Local pricing factors in USD/ZAR currency fluctuations and domestic bank wire clearing.</p>
-        <p style="margin-top: 12px;"><strong>Fractional ZAR Amounts:</strong> 0.001 BTC converts to approximately <strong>R ${(0.001 * pair.rate).toLocaleString()} ZAR</strong>, 0.01 BTC converts to <strong>R ${(0.01 * pair.rate).toLocaleString()} ZAR</strong>, and 0.1 BTC equals ~<strong>R ${(0.1 * pair.rate).toLocaleString()} ZAR</strong>.</p>
-      `
-    };
-  }
-  if (pair.fromSym === 'BTC' && pair.toSym === 'IRT') {
-    return {
-      h1: 'BTC to IRT Converter - قیمت لحظه‌ای بیت کوین به تومان',
-      intro: `ماشین حساب آنلاین و نرخ لحظه‌ای تبدیل بیت کوین (BTC) به تومان ایران (IRT). قیمت هر بیت کوین تقریباً <strong>${formatRate(pair.rate)} تومان</strong> محاسبه می‌شود.`,
-      aboutTitle: 'راهنمای قیمت بیت کوین به تومان و بازار ارز دیجیتال ایران',
-      aboutContent: `
-        <p>تبدیل بیت کوین به تومان ایران (IRT) به عنوان اصلی‌ترین روش حفظ ارزش دارایی و سرمایه‌گذاری دیجیتال در میان معامله‌گران ایرانی شناخته می‌شود. هر تومان معادل ۱۰ ریال است و قیمت بیت کوین بر اساس نرخ آزاد ارز در بازارهای معاملاتی معتبر P2P و صرافی‌های بین‌المللی محاسبه می‌گردد.</p>
-        <p style="margin-top: 12px;"><strong>محاسبه مقادیر خرد بیت کوین:</strong> با استفاده از ماشین حساب کوین‌ریتز می‌توانید قیمت ۰.۰۰۱، ۰.۰۱ و ۰.۱ بیت کوین را به تومان بدون کارمزد و به صورت بلادرنگ مشاهده نمایید.</p>
-        <p style="margin-top: 12px; font-size: 13px; color: #94a3b8;">Bitcoin to Iranian Toman (IRT) online calculator and live price tracker with zero commission and instant order book benchmarks on CoinRates.live.</p>
-      `
-    };
-  }
-  if (pair.fromSym === 'BTC' && pair.toSym === 'CAD') {
-    return {
-      h1: 'BTC to CAD Converter - Live Bitcoin to Canadian Dollar',
-      intro: `Convert Bitcoin (BTC) to Canadian Dollar (CAD) at real-time exchange rates. Current benchmark spot rate for 1 BTC is approximately <strong>${formatRate(pair.rate)} CAD</strong>.`,
-      aboutTitle: 'Bitcoin Trading & Banking Integration in Canada (Bitcoin Price CDN)',
-      aboutContent: `
-        <p>Canada was among the pioneer jurisdictions to approve spot Bitcoin ETFs and regulate crypto asset platforms through the Canadian Securities Administrators (CSA) and FINTRAC.</p>
-        
-        <h3 style="color: #f8fafc; font-size: 18px; margin-top: 20px;">Bitcoin Price CDN: Live BTC to Canadian Dollar (CAD) Rates</h3>
-        <p style="margin-top: 8px;">Tracking the <strong>bitcoin price cdn</strong>? 1 Bitcoin (BTC) is currently worth approximately <strong>$${formatRate(pair.rate)} CAD</strong> (Canadian Dollars). Canadian investors can calculate conversions for 0.001 to 10+ BTC using Canadian Interac e-Transfer banking benchmarks with zero platform fees on CoinRates.live.</p>
-
-        <p style="margin-top: 12px;"><strong>Interac e-Transfer & Banking Rails:</strong> Canadian traders frequently convert between BTC and CAD using low-friction Interac e-Transfers and EFT deposits. 0.05 BTC equals approximately <strong>${(0.05 * pair.rate).toFixed(2)} CAD</strong>, and 0.1 BTC converts to ~<strong>${(0.1 * pair.rate).toFixed(2)} CAD</strong>.</p>
-      `
-    };
-  }
-  if (pair.fromSym === 'BTC' && pair.toSym === 'INR') {
-    return {
-      h1: 'BTC to INR Converter - Live Bitcoin to Indian Rupee Rate',
-      intro: `Convert Bitcoin (BTC) to Indian Rupee (INR) at real-time market rates. Current benchmark for 1 BTC is approximately <strong>₹${formatRate(pair.rate)} INR</strong>.`,
-      aboutTitle: 'Bitcoin to INR Conversion, 1% TDS & Local Exchange Spreads',
-      aboutContent: `
-        <p>The BTC to INR conversion market is one of the most active digital asset corridors in Asia, traded across leading FIU-registered platforms including CoinDCX, WazirX, and Mudrex.</p>
-        <p style="margin-top: 12px;"><strong>Tax & Spread Considerations:</strong> Conversions in India are subject to Section 194S 1% Tax Deducted at Source (TDS) on transfers of Virtual Digital Assets (VDAs) and flat 30% capital gains tax. CoinRates helps Indian investors estimate exact pre-tax spot proceeds without hidden broker markups.</p>
-      `
-    };
-  }
-  
-  return {
-    h1: `${pair.fromSym} to ${pair.toSym} Converter - Live ${pair.fromName} Exchange Rate`,
-    intro: `Convert ${pair.fromName} (${pair.fromSym}) to ${pair.toName} (${pair.toSym}) at real-time market rates. Current benchmark rate for 1 ${pair.fromSym} is approximately <strong>${formatRate(pair.rate)} ${pair.toSym}</strong>.`,
-    aboutTitle: `Why Convert ${pair.fromSym} to ${pair.toSym} on CoinRates?`,
-    aboutContent: `
-      <p>This page pulls live ${pair.fromSym}/${pair.toSym} spot prices from public exchange order books every 25 seconds. Use it to check what your ${pair.fromName} is worth right now before placing a trade—no sign-up, no spread markup.</p>
-      <p style="margin-top: 12px;">Keep in mind that spot calculators show mid-market prices. When you actually sell or swap ${pair.fromSym} on an exchange or wallet, your final payout depends on trading fees, network gas, and local withdrawal limits.</p>
-    `
-  };
-}
-
 async function fetchLiveRatesSafe(pairs) {
   try {
     const [cRes, fRes] = await Promise.all([
@@ -593,9 +455,13 @@ async function generatePages() {
   for (const pair of activePairs) {
     const slug = `${pair.fromSym.toLowerCase()}-to-${pair.toSym.toLowerCase()}`;
     const canonicalUrl = `https://www.coinrates.live/convert/${slug}`;
-    const pageTitle = getPairPageTitle(pair);
-    const metaDesc = getPairMetaDesc(pair);
-    const editorial = getPairEditorial(pair);
+    const editorial = getPairPageCopy(pair.fromSym, pair.toSym, pair.rate, formatRate);
+    if (!editorial) {
+      console.warn('Skipping pair with no unique article:', pair.fromSym, pair.toSym);
+      continue;
+    }
+    const pageTitle = editorial.title;
+    const metaDesc = editorial.description;
 
     let html = baseHtml;
 
@@ -623,74 +489,18 @@ async function generatePages() {
       return `<tr style="border-bottom: 1px solid #334155;"><td style="padding: 8px 12px;">${fiatAmt.toLocaleString()} ${pair.toSym}</td><td style="padding: 8px 12px; color: #818cf8; font-weight: 600;">${formatCryptoAmount(cryptoVal)} ${pair.fromSym}</td></tr>`;
     }).join('\n');
 
-    let pairFaqs = [];
-    if (pair.fromSym === 'BTC' && pair.toSym === 'IRT') {
-      pairFaqs = [
-        {
-          q: 'قیمت یک بیت کوین به تومان امروز چقدر است؟',
-          a: `امروز قیمت ۱ بیت کوین در بازار آزاد معادل تقریباً ${formatRate(pair.rate)} تومان است که به صورت لحظه‌ای بر اساس نرخ جهانی و صرافی‌های معتبر به‌روزرسانی می‌شود.`
-        },
-        {
-          q: 'چگونه بیت کوین را به تومان تبدیل کنیم؟',
-          a: 'با وارد کردن مقدار مورد نظر در ماشین حساب کوین‌ریتز، ارزش معادل آن را به تومان ایران بدون کارمزد و بدون نیاز به ثبت نام مشاهده کنید.'
-        },
-        {
-          q: 'آیا امکان محاسبه مقادیر خرد بیت کوین به تومان وجود دارد؟',
-          a: 'بله، شما می‌توانید مقادیر خرد مانند ۰.۰۰۱، ۰.۰۱ و ۰.۱ بیت کوین را به تومان با دقت بالا محاسبه نمایید.'
-        }
-      ];
-    } else {
-      pairFaqs = [
-        {
-          q: `What is 1 ${pair.fromName} (${pair.fromSym}) to ${pair.toName} (${pair.toSym}) today?`,
-          a: `As of today, you can convert 1 ${pair.fromName} (${pair.fromSym}) to ${pair.toName} (${pair.toSym}) at real-time rates updated continuously every 25 seconds from live Binance and global forex order books. Current benchmark is approximately ${formatRate(pair.rate)} ${pair.toSym}.`
-        },
-        {
-          q: `How do I convert ${pair.fromSym} to ${pair.toSym} without fees?`,
-          a: `Simply enter your desired ${pair.fromSym} amount into our free live calculator card on CoinRates.live to see the net ${pair.toSym} conversion. There are zero transaction fees, no registration, and no KYC required.`
-        },
-        {
-          q: `What is the 24-hour high and low for ${pair.fromSym}/${pair.toSym}?`,
-          a: `The ${pair.fromSym} to ${pair.toSym} conversion rate fluctuates based on 24-hour global trading volume and order book depth. You can monitor intraday high, low, and candlestick volatility directly on our live interactive chart.`
-        },
-        {
-          q: `Can I convert small fractions like 0.1 or 0.01 ${pair.fromSym} to ${pair.toSym}?`,
-          a: `Yes, CoinRates.live supports fractional conversions down to 8 decimal places, allowing you to instantly calculate micro amounts such as 0.01, 0.02, 0.04, 0.1, or 0.5 ${pair.fromSym} to ${pair.toSym}.`
-        },
-        {
-          q: `Can I convert larger amounts like 5, 10, 50, or 100 ${pair.fromSym} to ${pair.toSym}?`,
-          a: `Yes, you can calculate larger multi-unit conversions (e.g. 2, 3, 4, 5, 10, 50, or 100 ${pair.fromSym} to ${pair.toSym}) using our instant quick-conversion table with real-time order book depth pricing.`
-        }
-      ];
-      if (pair.fromSym === 'DOGE' && pair.toSym === 'USDT') {
-        pairFaqs.push({
-          q: 'What is the difference between DOGE to USDT and DOGE to USDTRX?',
-          a: 'USDTRX is the official TRC-20 ticker for Tether on the TRON network. The exchange rate for DOGE/USDTRX is 1:1 identical to DOGE/USDT, benefiting from lower blockchain gas fees.'
-        });
-      }
+    const pairFaqs = editorial.faqs;
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
     }
-    const unusedOldFaqs = [
-      {
-        q: `What is 1 ${pair.fromName} (${pair.fromSym}) to ${pair.toName} (${pair.toSym}) today?`,
-        a: `As of today, you can convert 1 ${pair.fromName} (${pair.fromSym}) to ${pair.toName} (${pair.toSym}) at real-time rates updated continuously every 25 seconds from live Binance and global forex order books. Current benchmark is approximately ${formatRate(pair.rate)} ${pair.toSym}.`
-      },
-      {
-        q: `How do I convert ${pair.fromSym} to ${pair.toSym} without fees?`,
-        a: `Simply enter your desired ${pair.fromSym} amount into our free live calculator card on CoinRates.live to see the net ${pair.toSym} conversion. There are zero transaction fees, no registration, and no KYC required.`
-      },
-      {
-        q: `What is the 24-hour high and low for ${pair.fromSym}/${pair.toSym}?`,
-        a: `The ${pair.fromSym} to ${pair.toSym} conversion rate fluctuates based on 24-hour global trading volume and order book depth. You can monitor intraday high, low, and candlestick volatility directly on our live interactive chart.`
-      },
-      {
-        q: `Can I convert small fractions like 0.1 or 0.01 ${pair.fromSym} to ${pair.toSym}?`,
-        a: `Yes, CoinRates.live supports fractional conversions down to 8 decimal places, allowing you to instantly calculate micro amounts such as 0.01, 0.02, 0.04, 0.1, or 0.5 ${pair.fromSym} to ${pair.toSym}.`
-      },
-      {
-        q: `Can I convert larger amounts like 5, 10, 50, or 100 ${pair.fromSym} to ${pair.toSym}?`,
-        a: `Yes, you can calculate larger multi-unit conversions (e.g. 2, 3, 4, 5, 10, 50, or 100 ${pair.fromSym} to ${pair.toSym}) using our instant quick-conversion table with real-time order book depth pricing.`
-      }
-    ];
+    const aboutHtml = editorial.sections.map((section) => `
+          <h3 style="color: #f8fafc; font-size: 18px; margin-top: 18px;">${escapeHtml(section.heading)}</h3>
+          ${section.paragraphs.map((paragraph) => `<p style="margin-top: 8px;">${escapeHtml(paragraph)}</p>`).join('')}
+    `).join('');
 
     const pairSchema = {
       "@context": "https://schema.org",
@@ -737,9 +547,9 @@ async function generatePages() {
         </nav>
 
         <header>
-          <h1 style="color: #f8fafc; font-size: 28px; margin-bottom: 12px;">${editorial.h1}</h1>
+          <h1 style="color: #f8fafc; font-size: 28px; margin-bottom: 12px;">${escapeHtml(editorial.h1)}</h1>
           <p style="font-size: 16px;">
-            ${editorial.intro}
+            ${escapeHtml(editorial.intro)}
           </p>
         </header>
 
@@ -783,16 +593,17 @@ async function generatePages() {
           <h2 style="color: #f8fafc; font-size: 20px; margin-bottom: 16px;">Frequently Asked Questions About ${pair.fromSym} to ${pair.toSym}</h2>
           ${pairFaqs.map(f => `
             <div style="margin-bottom: 16px;">
-              <h3 style="color: #818cf8; font-size: 15px; font-weight: bold; margin-bottom: 4px;">${f.q}</h3>
-              <p style="font-size: 14px; margin: 0; color: #cbd5e1;">${f.a}</p>
+              <h3 style="color: #818cf8; font-size: 15px; font-weight: bold; margin-bottom: 4px;">${escapeHtml(f.q)}</h3>
+              <p style="font-size: 14px; margin: 0; color: #cbd5e1;">${escapeHtml(f.a)}</p>
             </div>
           `).join('')}
         </section>
 
         <section style="margin-top: 28px; background: rgba(15, 23, 42, 0.6); padding: 22px; border-radius: 12px; border: 1px solid #334155;">
-          <h2 style="color: #f8fafc; font-size: 20px; margin-bottom: 12px;">${editorial.aboutTitle}</h2>
+          <h2 style="color: #f8fafc; font-size: 20px; margin-bottom: 12px;">${escapeHtml(editorial.aboutTitle)}</h2>
           <div style="font-size: 14px; line-height: 1.7; color: #cbd5e1;">
-            ${editorial.aboutContent}
+            ${aboutHtml}
+            <p style="margin-top: 16px;"><a href="https://www.coinrates.live${editorial.guide.href}" style="color: #818cf8; font-weight: bold;">${escapeHtml(editorial.guide.label)}</a></p>
           </div>
         </section>
 

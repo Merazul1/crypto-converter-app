@@ -166,9 +166,14 @@ export const StaticPage: React.FC<StaticPageProps> = ({ page, onNavigate }) => {
             <strong>CoinRates.live</strong> is an independent digital currency conversion and exchange rate aggregation platform. Our mission is to provide cryptocurrency traders, Web3 developers, global cross-border freelancers, and digital asset investors with instantaneous, accurate, and completely transparent financial conversion tools without mandatory account registrations, paywalls, or intrusive popups.
           </p>
 
+          <h2 className="text-xl font-bold text-white pt-2">Who publishes CoinRates</h2>
+          <p className="text-sm text-slate-400 leading-relaxed">
+            CoinRates.live is published by <strong className="text-slate-200">Merazul Khan</strong>. Questions about a rate, a guide, or this site go to <a href="mailto:support@coinrates.live" className="text-indigo-400 underline">support@coinrates.live</a>. The site does not hold customer funds, does not match buyers and sellers, and does not give investment advice.
+          </p>
+
           <h2 className="text-xl font-bold text-white pt-2">Our Market Data Methodology</h2>
           <p className="text-sm text-slate-400 leading-relaxed">
-            Unlike static currency calculators that cache rates once every few hours, CoinRates.live streams live market prices continuously from premier global liquidity order books (including Binance REST and WebSocket endpoints) and decentralized FX benchmarks. Prices refresh automatically every 25 seconds to capture volatile micro-swings across Bitcoin (BTC), Ethereum (ETH), Solana (SOL), and over 50 global fiat currencies including USD, EUR, GBP, INR, CAD, AUD, and JPY.
+            Crypto prices come from the public Binance 24-hour ticker (data-api.binance.vision, with api.binance.com as a fallback), quoted in USDT. Fiat crosses use a public USD exchange-rate feed. A pair such as BTC/EUR is the bitcoin dollar price divided by the euro dollar price. Figures refresh about every 25 seconds. They are mid-market references, not a bid you can trade.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
@@ -191,7 +196,7 @@ export const StaticPage: React.FC<StaticPageProps> = ({ page, onNavigate }) => {
 
           <h2 className="text-xl font-bold text-white pt-2">Editorial Independence & Research Rigor</h2>
           <p className="text-sm text-slate-400 leading-relaxed">
-            CoinRates.live operates with strict editorial independence. Our educational research guides, fee analyses, and market explanations are authored by dedicated financial analysts and blockchain software engineers. We do not accept payment to artificially alter exchange rates, promote unvetted altcoin listings, or endorse high-risk financial schemes.
+            Guides on this site are written for CoinRates and checked against public sources such as exchange documentation and protocol docs. CoinRates does not accept payment to change a rate, list a coin, or recommend a trade.
           </p>
 
           <h2 className="text-xl font-bold text-white pt-2">Editorial Review Process</h2>
@@ -243,39 +248,12 @@ export const StaticPage: React.FC<StaticPageProps> = ({ page, onNavigate }) => {
               </div>
               <h3 className="font-bold text-white text-base">Editorial & Corrections</h3>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Noticed a typo, outdated regulatory reference, or want to suggest an editorial topic for our Research team?
+                Noticed a wrong rate, a typo, or an outdated regulatory reference? Email the same inbox.
               </p>
-              <span className="inline-block font-mono text-sm text-emerald-400 font-semibold">
-                editorial@coinrates.live
-              </span>
+              <a href="mailto:support@coinrates.live" className="inline-block font-mono text-sm text-emerald-400 hover:text-emerald-300 font-semibold underline">
+                support@coinrates.live
+              </a>
             </div>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-4 pt-4">
-            <h2 className="text-lg font-bold text-white">Send Us a Direct Message</h2>
-            <form onSubmit={(e) => { e.preventDefault(); alert('Thank you! Your inquiry has been recorded and will be reviewed shortly.'); }} className="space-y-4 text-xs sm:text-sm">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-slate-400 mb-1 font-medium">Your Name</label>
-                  <input type="text" required placeholder="Alex Turner" className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-white focus:outline-none focus:border-indigo-500" />
-                </div>
-                <div>
-                  <label className="block text-slate-400 mb-1 font-medium">Email Address</label>
-                  <input type="email" required placeholder="alex@example.com" className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-white focus:outline-none focus:border-indigo-500" />
-                </div>
-              </div>
-              <div>
-                <label className="block text-slate-400 mb-1 font-medium">Subject</label>
-                <input type="text" required placeholder="Feedback on Currency Feed or Guide Suggestion" className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-white focus:outline-none focus:border-indigo-500" />
-              </div>
-              <div>
-                <label className="block text-slate-400 mb-1 font-medium">Message</label>
-                <textarea rows={4} required placeholder="Write your message here..." className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-white focus:outline-none focus:border-indigo-500" />
-              </div>
-              <button type="submit" className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition">
-                Send Message
-              </button>
-            </form>
           </div>
         </article>
       )}
@@ -288,7 +266,7 @@ export const StaticPage: React.FC<StaticPageProps> = ({ page, onNavigate }) => {
           <div className="border-b border-slate-800 pb-4">
             <span className="text-xs font-bold text-indigo-400 uppercase tracking-wider">Compliance & Privacy</span>
             <h1 className="text-3xl font-black text-white mt-1">Privacy Policy</h1>
-            <p className="text-xs text-slate-500 mt-1">Last Updated: November 2026</p>
+            <p className="text-xs text-slate-500 mt-1">Last Updated: December 2026</p>
           </div>
 
           <p className="text-sm text-slate-300 leading-relaxed">
@@ -298,6 +276,11 @@ export const StaticPage: React.FC<StaticPageProps> = ({ page, onNavigate }) => {
           <h2 className="text-lg font-bold text-white pt-2">Log Files & Web Analytics</h2>
           <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
             CoinRates.live makes use of standard server log files and privacy-focused analytics (including Ahrefs Web Analytics). The information collected includes internet protocol (IP) addresses, browser user-agents, internet service provider (ISP), referring/exit pages, and date/time stamps. This data is used solely to analyze technical performance, optimize mobile rendering, and administer server stability. Log files are not linked to personally identifiable information.
+          </p>
+
+          <h2 className="text-lg font-bold text-white pt-2">Your cookie choice</h2>
+          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            A banner asks you to allow or refuse advertising and analytics cookies. Until you choose Allow, Google Consent Mode keeps ad storage, ad personalization, and analytics storage off. You can reopen that choice from “Ad and cookie choices” in the footer. Visitors in the EEA and the UK can also use Google’s ad settings linked below.
           </p>
 
           <h2 className="text-lg font-bold text-white pt-2">Cookies, Web Beacons & Google AdSense</h2>

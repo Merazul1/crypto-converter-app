@@ -18,12 +18,35 @@
     <meta name="google-site-verification" content="i5kHNo-B7opOHZ775Apcrgdy5gLYngBsE2ZwrHIc6RM" />
     <link rel="canonical" href="https://www.coinrates.live/" />
 
+    <!-- Consent Mode defaults before any ad or analytics tag. Granted only after a saved Allow choice. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      var coinratesConsent = 'denied';
+      try {
+        if (localStorage.getItem('coinrates-consent') === 'granted') coinratesConsent = 'granted';
+      } catch (e) {}
+      gtag('consent', 'default', {
+        ad_storage: coinratesConsent,
+        ad_user_data: coinratesConsent,
+        ad_personalization: coinratesConsent,
+        analytics_storage: coinratesConsent,
+        wait_for_update: 500
+      });
+      gtag('set', 'ads_data_redaction', true);
+      gtag('set', 'url_passthrough', true);
+      if (coinratesConsent === 'granted') {
+        var ahrefs = document.createElement('script');
+        ahrefs.src = 'https://analytics.ahrefs.com/analytics.js';
+        ahrefs.async = true;
+        ahrefs.dataset.key = '4TlPpHeAZrux9rnScsVxkA';
+        document.head.appendChild(ahrefs);
+      }
+    </script>
+
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3890743631653804"
      crossorigin="anonymous"></script>
-
-    <!-- Ahrefs Web Analytics -->
-    <script src="https://analytics.ahrefs.com/analytics.js" data-key="4TlPpHeAZrux9rnScsVxkA" async></script>
 
     <!-- Open Graph / Facebook / WhatsApp -->
     <meta property="og:type" content="website" />
