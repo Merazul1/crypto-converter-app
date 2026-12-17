@@ -3,9 +3,11 @@ Allow: /
 
 User-agent: Googlebot
 Allow: /
+Disallow: /*?from=
 
 User-agent: *
 Allow: /
+Disallow: /*?from=
 
 # Sitemap
 Sitemap: https://www.coinrates.live/sitemap.xml
