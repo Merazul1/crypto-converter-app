@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Currency } from '../types/crypto';
 import { ChevronDown, ChevronUp, HelpCircle, ArrowRightLeft, Zap } from 'lucide-react';
 import { getPairPageCopy } from '../../shared/pairEditorials.js';
+import { SatsTable } from './SatsTable';
 
 interface PairSeoSectionProps {
   fromCurrency: Currency;
@@ -131,6 +132,10 @@ export const PairSeoSection: React.FC<PairSeoSectionProps> = ({ fromCurrency, to
           </div>
         </div>
       </div>
+
+      {fromCurrency.symbol.toUpperCase() === 'BTC' && (
+        <SatsTable rate={liveRate} symbol={toCurrency.symbol.toUpperCase()} />
+      )}
 
       {editorial && (
         <article className="glass-panel rounded-3xl p-6 sm:p-8 border border-slate-800 space-y-5">

@@ -16,20 +16,20 @@ const ROOT_RE = /<div id="root">[\s\S]*?<\/div>(\s*(?:<script type="module"|<\/b
 const injectRoot = (html, content) =>
   html.replace(ROOT_RE, (_, tail) => `<div id="root">${content}</div>${tail}`);
 const PAIRS = [
-  { fromSym: 'BTC', fromName: 'Bitcoin', toSym: 'USD', toName: 'US Dollar', rate: 68450, isCryptoToCrypto: false },
-  { fromSym: 'ETH', fromName: 'Ethereum', toSym: 'USD', toName: 'US Dollar', rate: 2680, isCryptoToCrypto: false },
-  { fromSym: 'SOL', fromName: 'Solana', toSym: 'USD', toName: 'US Dollar', rate: 182, isCryptoToCrypto: false },
-  { fromSym: 'BNB', fromName: 'BNB', toSym: 'USD', toName: 'US Dollar', rate: 595, isCryptoToCrypto: false },
-  { fromSym: 'XRP', fromName: 'XRP', toSym: 'USD', toName: 'US Dollar', rate: 0.54, isCryptoToCrypto: false },
-  { fromSym: 'DOGE', fromName: 'Dogecoin', toSym: 'USD', toName: 'US Dollar', rate: 0.145, isCryptoToCrypto: false },
-  { fromSym: 'ADA', fromName: 'Cardano', toSym: 'USD', toName: 'US Dollar', rate: 0.365, isCryptoToCrypto: false },
-  { fromSym: 'AVAX', fromName: 'Avalanche', toSym: 'USD', toName: 'US Dollar', rate: 26.50, isCryptoToCrypto: false },
-  { fromSym: 'SHIB', fromName: 'Shiba Inu', toSym: 'USD', toName: 'US Dollar', rate: 0.0000185, isCryptoToCrypto: false },
-  { fromSym: 'PEPE', fromName: 'Pepe', toSym: 'USD', toName: 'US Dollar', rate: 0.0000098, isCryptoToCrypto: false },
-  { fromSym: 'SUI', fromName: 'Sui', toSym: 'USD', toName: 'US Dollar', rate: 2.15, isCryptoToCrypto: false },
-  { fromSym: 'LINK', fromName: 'Chainlink', toSym: 'USD', toName: 'US Dollar', rate: 11.80, isCryptoToCrypto: false },
-  { fromSym: 'LTC', fromName: 'Litecoin', toSym: 'USD', toName: 'US Dollar', rate: 71.20, isCryptoToCrypto: false },
-  { fromSym: 'TRX', fromName: 'TRON', toSym: 'USD', toName: 'US Dollar', rate: 0.165, isCryptoToCrypto: false },
+  { fromSym: 'BTC', fromName: 'Bitcoin', toSym: 'USD', toName: 'United States Dollar', rate: 68450, isCryptoToCrypto: false },
+  { fromSym: 'ETH', fromName: 'Ethereum', toSym: 'USD', toName: 'United States Dollar', rate: 2680, isCryptoToCrypto: false },
+  { fromSym: 'SOL', fromName: 'Solana', toSym: 'USD', toName: 'United States Dollar', rate: 182, isCryptoToCrypto: false },
+  { fromSym: 'BNB', fromName: 'BNB', toSym: 'USD', toName: 'United States Dollar', rate: 595, isCryptoToCrypto: false },
+  { fromSym: 'XRP', fromName: 'XRP', toSym: 'USD', toName: 'United States Dollar', rate: 0.54, isCryptoToCrypto: false },
+  { fromSym: 'DOGE', fromName: 'Dogecoin', toSym: 'USD', toName: 'United States Dollar', rate: 0.145, isCryptoToCrypto: false },
+  { fromSym: 'ADA', fromName: 'Cardano', toSym: 'USD', toName: 'United States Dollar', rate: 0.365, isCryptoToCrypto: false },
+  { fromSym: 'AVAX', fromName: 'Avalanche', toSym: 'USD', toName: 'United States Dollar', rate: 26.50, isCryptoToCrypto: false },
+  { fromSym: 'SHIB', fromName: 'Shiba Inu', toSym: 'USD', toName: 'United States Dollar', rate: 0.0000185, isCryptoToCrypto: false },
+  { fromSym: 'PEPE', fromName: 'Pepe', toSym: 'USD', toName: 'United States Dollar', rate: 0.0000098, isCryptoToCrypto: false },
+  { fromSym: 'SUI', fromName: 'Sui', toSym: 'USD', toName: 'United States Dollar', rate: 2.15, isCryptoToCrypto: false },
+  { fromSym: 'LINK', fromName: 'Chainlink', toSym: 'USD', toName: 'United States Dollar', rate: 11.80, isCryptoToCrypto: false },
+  { fromSym: 'LTC', fromName: 'Litecoin', toSym: 'USD', toName: 'United States Dollar', rate: 71.20, isCryptoToCrypto: false },
+  { fromSym: 'TRX', fromName: 'TRON', toSym: 'USD', toName: 'United States Dollar', rate: 0.165, isCryptoToCrypto: false },
   
   // Fiat Pairs: EUR, GBP, INR, CAD, AUD
   { fromSym: 'BTC', fromName: 'Bitcoin', toSym: 'EUR', toName: 'Euro', rate: 63200, isCryptoToCrypto: false },
@@ -47,7 +47,7 @@ const PAIRS = [
   { fromSym: 'ETH', fromName: 'Ethereum', toSym: 'BTC', toName: 'Bitcoin', rate: 0.039, isCryptoToCrypto: true },
   
   // High-demand pairs proven by Search Console data
-  { fromSym: 'DOGE', fromName: 'Dogecoin', toSym: 'USDT', toName: 'Tether', rate: 0.145, isCryptoToCrypto: true },
+  { fromSym: 'DOGE', fromName: 'Dogecoin', toSym: 'USDT', toName: 'Tether USD', rate: 0.145, isCryptoToCrypto: true },
   { fromSym: 'DOGE', fromName: 'Dogecoin', toSym: 'USDC', toName: 'USD Coin', rate: 0.145, isCryptoToCrypto: true },
   { fromSym: 'BTC', fromName: 'Bitcoin', toSym: 'ZAR', toName: 'South African Rand', rate: 1245000, isCryptoToCrypto: false },
   { fromSym: 'BTC', fromName: 'Bitcoin', toSym: 'IRT', toName: 'Iranian Toman', rate: 4560000000, isCryptoToCrypto: false },
@@ -98,6 +98,23 @@ function formatCryptoAmount(num) {
   if (num < 1) return num.toFixed(4);
   if (Number.isInteger(num)) return num.toString();
   return num.toFixed(2);
+}
+
+// Sats table for BTC pairs: 1 BTC = 100,000,000 sats
+const SATS_AMOUNTS = [1000, 10000, 100000, 1000000, 10000000];
+function satsTableHtml(pair) {
+  if (pair.fromSym !== 'BTC') return '';
+  const perSat = pair.rate / 1e8;
+  const rows = SATS_AMOUNTS.map(s => `<tr style="border-bottom: 1px solid #334155;"><td style="padding: 8px 12px;">${s.toLocaleString('en-US')} sats</td><td style="padding: 8px 12px;">${(s / 1e8).toFixed(8).replace(/0+$/, '').replace(/\.$/, '')} BTC</td><td style="padding: 8px 12px; color: #10b981; font-weight: 600;">${formatRate(s * perSat)} ${pair.toSym}</td></tr>`).join('\n');
+  return `
+        <section style="margin-top: 20px; background: rgba(15, 23, 42, 0.6); padding: 20px; border-radius: 12px; border: 1px solid #334155;">
+          <h2 style="color: #f8fafc; font-size: 18px; margin-bottom: 8px;">Sats to ${pair.toSym}</h2>
+          <p style="font-size: 13px; margin-bottom: 12px;">1 satoshi = 0.00000001 BTC. One sat is about ${formatRate(perSat)} ${pair.toSym} at this quote.</p>
+          <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 13px;">
+            <thead><tr style="border-bottom: 1px solid #475569; color: #94a3b8;"><th style="padding: 8px 10px;">Satoshis</th><th style="padding: 8px 10px;">BTC</th><th style="padding: 8px 10px;">${pair.toSym}</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </section>`;
 }
 
 // Generate HTML links string for all 25 pairs to eliminate orphan pages
@@ -329,16 +346,17 @@ async function fetchLiveRatesSafe(pairs) {
     if (!cRes.ok || !fRes.ok) throw new Error(`HTTP ${cRes.status}/${fRes.status}`);
     const px = new Map((await cRes.json()).map(i => [i.symbol, parseFloat(i.price)]));
     const fx = (await fRes.json()).rates;
+    if (!fx.IRT && fx.IRR) fx.IRT = fx.IRR / 10; // 1 Iranian Toman = 10 Iranian Rials
     // USD value of 1 unit of a symbol
     const usd = s => (['USD', 'USDT', 'USDC'].includes(s) ? 1 : px.get(`${s}USDT`) ?? (fx[s] ? 1 / fx[s] : null));
     return pairs.map(p => {
       const direct = px.get(`${p.fromSym}${p.toSym}`);
       if (direct !== undefined) {
-        return { ...p, rate: direct };
+        return { ...p, rate: direct, live: true };
       }
       const a = usd(p.fromSym), b = usd(p.toSym);
       if (!a || !b) { console.warn(`Fallback rate used: ${p.fromSym}-${p.toSym}`); return p; }
-      return { ...p, rate: a / b };
+      return { ...p, rate: a / b, live: true };
     });
   } catch (e) {
     console.warn('ALL rates are fallbacks:', e.message);
@@ -354,6 +372,15 @@ async function generatePages() {
   }
 
   const activePairs = await fetchLiveRatesSafe(PAIRS);
+  // Fail fast: a hardcoded fallback rate must never ship as a "live" snapshot.
+  // Vercel keeps the previous good deployment when the build fails.
+  const stale = activePairs.filter(p => !p.live).map(p => `${p.fromSym}-${p.toSym}`);
+  if (stale.length && !process.env.ALLOW_FALLBACK_RATES) {
+    console.error(`Build aborted: no live rate for ${stale.join(', ')}. Set ALLOW_FALLBACK_RATES=1 to override.`);
+    process.exit(1);
+  }
+  const nowIso = new Date().toISOString();
+  const snapshotLabel = nowIso.slice(0, 16).replace('T', ' ') + ' UTC';
   const baseHtml = fs.readFileSync(templatePath, 'utf-8');
   const today = new Date().toISOString().split('T')[0];
   const sitemapUrls = [
@@ -509,9 +536,20 @@ async function generatePages() {
           "@type": "BreadcrumbList",
           "itemListElement": [
             { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.coinrates.live/" },
-            { "@type": "ListItem", "position": 2, "name": "Convert", "item": "https://www.coinrates.live/#converter" },
+            { "@type": "ListItem", "position": 2, "name": "Convert", "item": "https://www.coinrates.live/convert" },
             { "@type": "ListItem", "position": 3, "name": `${pair.fromSym} to ${pair.toSym}`, "item": canonicalUrl }
           ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": `${canonicalUrl}#webpage`,
+          "url": canonicalUrl,
+          "name": pageTitle,
+          "description": metaDesc,
+          "datePublished": "2026-10-25",
+          "dateModified": nowIso,
+          "inLanguage": "en",
+          "author": { "@type": "Person", "name": "Merazul Khan", "url": "https://www.coinrates.live/about" }
         },
         {
           "@type": "WebApplication",
@@ -547,12 +585,14 @@ async function generatePages() {
       <main style="max-width: 960px; margin: 40px auto; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #cbd5e1;">
         <nav style="font-size: 13px; margin-bottom: 20px; color: #94a3b8;">
           <a href="https://www.coinrates.live/" style="color: #818cf8; text-decoration: none;">Home</a> &gt; 
-          <a href="https://www.coinrates.live/#converter" style="color: #818cf8; text-decoration: none;">Crypto Converter</a> &gt; 
+          <a href="https://www.coinrates.live/convert" style="color: #818cf8; text-decoration: none;">Crypto Converter</a> &gt; 
           <span style="color: #e2e8f0;">${pair.fromSym} to ${pair.toSym}</span>
         </nav>
 
         <header>
-          <h1 style="color: #f8fafc; font-size: 28px; margin-bottom: 12px;">${escapeHtml(editorial.h1)}</h1>
+          <h1 style="color: #f8fafc; font-size: 28px; margin-bottom: 12px;">${pair.fromSym} to ${pair.toSym} Converter: Live ${pair.fromName} to ${pair.toName} Rate</h1>
+          <p style="font-size: 14px; color: #94a3b8;">Prices snapshot: <time datetime="${nowIso}">${snapshotLabel}</time>. The live figure loads when the page opens and refreshes about every 25 seconds.</p>
+          <h2 style="color: #f8fafc; font-size: 20px; margin-top: 16px;">${escapeHtml(editorial.h1)}</h2>
           <p style="font-size: 16px;">
             ${escapeHtml(editorial.intro)}
           </p>
@@ -592,6 +632,8 @@ async function generatePages() {
             </table>
           </section>
         </div>
+
+        ${satsTableHtml(pair)}
 
         <!-- FAQ Section for Pair -->
         <section style="margin-top: 28px; background: rgba(15, 23, 42, 0.7); padding: 24px; border-radius: 12px; border: 1px solid #334155;">
@@ -640,6 +682,56 @@ async function generatePages() {
 
     sitemapUrls.push(`  <url>
     <loc>${canonicalUrl}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>`);
+  }
+
+  // 2b. /convert hub (static, no JS bundle: App.tsx would reset the canonical to the homepage)
+  {
+    const hubUrl = 'https://www.coinrates.live/convert';
+    const hubTitle = 'Crypto Converter Pairs: BTC, ETH, SOL to USD, EUR, INR | CoinRates';
+    const hubDesc = 'All live crypto conversion pairs on CoinRates.live: Bitcoin, Ethereum, Solana and more against USD, EUR, GBP, INR, CAD, AUD and other currencies.';
+    const groups = {};
+    for (const p of activePairs) (groups[p.fromSym] ||= []).push(p);
+    const listHtml = Object.entries(groups).map(([sym, ps]) => `
+          <h2 style="color: #f8fafc; font-size: 18px; margin-top: 22px;">${ps[0].fromName} (${sym})</h2>
+          <ul style="margin: 8px 0 0; padding-left: 20px; line-height: 2;">
+            ${ps.map(p => `<li><a href="https://www.coinrates.live/convert/${sym.toLowerCase()}-to-${p.toSym.toLowerCase()}" style="color: #818cf8;">${sym} to ${p.toSym}</a>: ${p.fromName} to ${p.toName}</li>`).join('\n            ')}
+          </ul>`).join('');
+    let hub = baseHtml;
+    hub = hub.replace(/<title>.*?<\/title>/i, `<title>${hubTitle}</title>`);
+    hub = hub.replace(/<meta name="title" content=".*?" \/>/i, `<meta name="title" content="${hubTitle}" />`);
+    hub = hub.replace(/<meta name="description" content=".*?" \/>/i, `<meta name="description" content="${hubDesc}" />`);
+    hub = hub.replace(/<link rel="canonical" href=".*?" \/>/i, `<link rel="canonical" href="${hubUrl}" />`);
+    hub = hub.replace(/<meta property="og:url" content=".*?" \/>/i, `<meta property="og:url" content="${hubUrl}" />`);
+    hub = hub.replace(/<meta property="og:title" content=".*?" \/>/i, `<meta property="og:title" content="${hubTitle}" />`);
+    hub = hub.replace(/<meta property="og:description" content=".*?" \/>/i, `<meta property="og:description" content="${hubDesc}" />`);
+    hub = hub.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, `<script type="application/ld+json">\n${JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        { "@type": "BreadcrumbList", "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.coinrates.live/" },
+          { "@type": "ListItem", "position": 2, "name": "Convert", "item": hubUrl } ] },
+        { "@type": "CollectionPage", "@id": `${hubUrl}#webpage`, "url": hubUrl, "name": hubTitle, "description": hubDesc, "dateModified": nowIso, "inLanguage": "en" }
+      ]
+    }, null, 2)}\n</script>`);
+    hub = injectRoot(hub, `
+      <main style="max-width: 860px; margin: 40px auto; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #cbd5e1;">
+        <nav style="font-size: 13px; margin-bottom: 20px;"><a href="https://www.coinrates.live/" style="color: #818cf8;">Home</a> &gt; <span style="color: #e2e8f0;">Convert</span></nav>
+        <h1 style="color: #f8fafc; font-size: 32px; margin-bottom: 12px;">Crypto Converter Pairs</h1>
+        <p>Pick a pair to see the live quote, quick conversion tables and a short guide to what the number leaves out. Rates come from the public Binance ticker and refresh about every 25 seconds on each page.</p>
+        ${listHtml}
+        ${SHARED_FOOTER}
+      </main>
+    `);
+    // static page: drop the React bundle
+    hub = hub.replace(/<script type="module"[^>]*><\/script>\s*/gi, '').replace(/<link rel="modulepreload"[^>]*>\s*/gi, '');
+    fs.mkdirSync(path.join(DIST_DIR, 'convert'), { recursive: true });
+    fs.writeFileSync(path.join(DIST_DIR, 'convert', 'index.html'), hub, 'utf-8');
+    sitemapUrls.push(`  <url>
+    <loc>${hubUrl}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
