@@ -279,7 +279,7 @@ export const App: React.FC = () => {
       document.title = pageTitle;
       updateMetaTag('meta[name="title"]', 'content', pageTitle);
       updateMetaTag('meta[name="description"]', 'content', pageDesc);
-      updateMetaTag('meta[name="robots"]', 'content', !isPairPage || pairCopy ? 'index,follow' : 'noindex,follow');
+      updateMetaTag('meta[name="robots"]', 'content', !isPairPage || (pairCopy && !urlHasUnknownSymbol) ? 'index,follow' : 'noindex,follow');
       updateMetaTag('link[rel="canonical"]', 'href', canonicalUrl);
       updateMetaTag('meta[property="og:url"]', 'content', canonicalUrl);
       updateMetaTag('meta[property="og:title"]', 'content', pageTitle);

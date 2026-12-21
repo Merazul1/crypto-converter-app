@@ -71,7 +71,7 @@ const PAGES = {
         heading: 'Issuance after the merge',
         paragraphs: [
           'Since the 2022 merge, Ethereum no longer pays miners. Validators stake 32 ETH and the protocol issues new ether to them. EIP-1559 burns a base fee on each transaction, so net supply can rise or fall depending on how full blocks are.',
-          `That supply mechanic does not change today’s conversion. ${amt(fmt, rate, 2)} USD is simply two ether at the current spot print. Staking rewards and burn are not baked into the calculator.`,
+          `That supply mechanic does not change today’s conversion. ${amt(fmt, rate, 2)} USD is simply two ether at the current spot print (0.1 ETH is ${amt(fmt, rate, 0.1)} USD, 0.5 ETH is ${amt(fmt, rate, 0.5)} USD, and 10 ETH is ${amt(fmt, rate, 10)} USD). Staking rewards and burn are not baked into the calculator.`,
         ],
       },
     ],
@@ -102,7 +102,7 @@ const PAGES = {
       {
         heading: 'A size people actually search',
         paragraphs: [
-          `Forty SOL is a common holding size in search logs. At this quote that stack is about ${amt(fmt, rate, 40)} USD. One hundred SOL is about ${amt(fmt, rate, 100)} USD. Neither figure includes a trading fee.`,
+          `Forty SOL is a common holding size in search logs. At this quote that stack is about ${amt(fmt, rate, 40)} USD, while 100 SOL is about ${amt(fmt, rate, 100)} USD. Smaller amounts are also easy to check: 0.5 SOL is ${amt(fmt, rate, 0.5)} USD, 0.1 SOL is ${amt(fmt, rate, 0.1)} USD, and 0.02 SOL is ${amt(fmt, rate, 0.02)} USD. Neither figure includes a trading fee.`,
           'Solana’s design combines proof of stake with proof of history, a clock that orders transactions before consensus. That architecture is why confirmation is usually sub-second. It does not make the dollar price more stable.',
         ],
       },

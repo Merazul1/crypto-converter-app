@@ -30,7 +30,7 @@ export const PairSeoSection: React.FC<PairSeoSectionProps> = ({ fromCurrency, to
 
   const getForwardAmounts = (): number[] => {
     const sym = fromCurrency.symbol.toUpperCase();
-    if (sym === 'SOL') return [0.01, 0.04, 0.1, 0.5, 1, 2, 5, 10, 50, 100, 500];
+    if (sym === 'SOL') return [0.01, 0.02, 0.04, 0.1, 0.5, 1, 2, 5, 10, 50, 100, 500];
     if (['DOGE', 'SHIB', 'PEPE'].includes(sym)) return [1, 10, 50, 100, 250, 500, 1000, 5000, 10000];
     if (sym === 'BTC') return [0.001, 0.005, 0.01, 0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10];
     if (sym === 'ETH') return [0.01, 0.05, 0.1, 0.5, 1, 2, 3, 5, 10];

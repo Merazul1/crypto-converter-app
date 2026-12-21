@@ -63,7 +63,7 @@ function formatRate(num) {
 // Dynamic conversion amounts matching real GSC search queries
 function getConversionAmounts(pair) {
   if (pair.fromSym === 'SOL') {
-    return [0.01, 0.04, 0.1, 0.5, 1, 2, 5, 10, 50, 100, 500];
+    return [0.01, 0.02, 0.04, 0.1, 0.5, 1, 2, 5, 10, 50, 100, 500];
   }
   if (pair.fromSym === 'DOGE' || pair.fromSym === 'SHIB' || pair.fromSym === 'PEPE') {
     return [1, 10, 50, 100, 250, 500, 1000, 5000, 10000];
