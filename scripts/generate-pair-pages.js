@@ -149,6 +149,10 @@ const RELATED_GUIDES_HTML = `
             <li><a href="https://www.coinrates.live/guides/cex-vs-dex-exchange-comparison" style="color: #818cf8; font-weight: bold;">Centralized (CEX) vs. Decentralized (DEX) Exchanges: Security &amp; Slippage</a></li>
             <li><a href="https://www.coinrates.live/guides/understanding-stablecoins-pegs" style="color: #818cf8; font-weight: bold;">Understanding Stablecoins: Fiat-Backed vs. Algorithmic Peg Mechanics</a></li>
             <li><a href="https://www.coinrates.live/guides/crypto-transaction-fees-and-spreads" style="color: #818cf8; font-weight: bold;">Crypto Transaction Fees: Network Gas, Maker/Taker Fees &amp; Hidden Spreads</a></li>
+            <li><a href="https://www.coinrates.live/guides/crypto-slippage-and-liquidity-explained" style="color: #818cf8; font-weight: bold;">Crypto Slippage &amp; Order Book Liquidity Explained</a></li>
+            <li><a href="https://www.coinrates.live/guides/bitcoin-satoshis-and-utxo-fees-guide" style="color: #818cf8; font-weight: bold;">Bitcoin Satoshis, UTXOs &amp; On-Chain Fees Guide</a></li>
+            <li><a href="https://www.coinrates.live/guides/solana-vs-ethereum-transaction-costs" style="color: #818cf8; font-weight: bold;">Solana vs. Ethereum Transaction Costs: Lamports, Gwei &amp; Layer-2 Rollups</a></li>
+            <li><a href="https://www.coinrates.live/guides/cross-border-crypto-remittances-guide" style="color: #818cf8; font-weight: bold;">Cross-Border Crypto Transfers vs. Bank Wires: True FX Spreads</a></li>
           </ul>
         </div>
 `;
@@ -259,6 +263,10 @@ ${SHARED_FOOTER}
           <li><a href="https://www.coinrates.live/guides/cex-vs-dex-exchange-comparison" style="color: #818cf8; font-weight: bold;">Centralized (CEX) vs. Decentralized (DEX) Exchanges: Security & Slippage</a></li>
           <li><a href="https://www.coinrates.live/guides/understanding-stablecoins-pegs" style="color: #818cf8; font-weight: bold;">Understanding Stablecoins: Fiat-Backed vs. Algorithmic Peg Mechanics</a></li>
           <li><a href="https://www.coinrates.live/guides/crypto-transaction-fees-and-spreads" style="color: #818cf8; font-weight: bold;">Crypto Transaction Fees: Network Gas, Maker/Taker Fees & Hidden Spreads</a></li>
+          <li><a href="https://www.coinrates.live/guides/crypto-slippage-and-liquidity-explained" style="color: #818cf8; font-weight: bold;">Crypto Slippage &amp; Order Book Liquidity Explained</a></li>
+          <li><a href="https://www.coinrates.live/guides/bitcoin-satoshis-and-utxo-fees-guide" style="color: #818cf8; font-weight: bold;">Bitcoin Satoshis, UTXOs &amp; On-Chain Fees Guide</a></li>
+          <li><a href="https://www.coinrates.live/guides/solana-vs-ethereum-transaction-costs" style="color: #818cf8; font-weight: bold;">Solana vs. Ethereum Transaction Costs: Lamports, Gwei &amp; Layer-2 Rollups</a></li>
+          <li><a href="https://www.coinrates.live/guides/cross-border-crypto-remittances-guide" style="color: #818cf8; font-weight: bold;">Cross-Border Crypto Transfers vs. Bank Wires: True FX Spreads</a></li>
         </ul>
 ${SHARED_FOOTER}
       </article>

@@ -33,7 +33,11 @@ export type StaticPageKey =
   | 'guide-tax'
   | 'guide-cex-dex'
   | 'guide-stablecoins'
-  | 'guide-fees';
+  | 'guide-fees'
+  | 'guide-slippage'
+  | 'guide-satoshis'
+  | 'guide-sol-eth'
+  | 'guide-remittances';
 
 interface StaticPageProps {
   page: StaticPageKey;
@@ -521,6 +525,74 @@ export const StaticPage: React.FC<StaticPageProps> = ({ page, onNavigate }) => {
                   How "zero-fee" crypto apps make money on inflated bid-ask spreads. Calculating true conversion slippage.
                 </p>
                 <span className="text-xs text-rose-400 font-semibold inline-flex items-center gap-1 pt-1">
+                  Read Guide <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
+
+              <div 
+                onClick={() => navigateTo('/guides/crypto-slippage-and-liquidity-explained')}
+                className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-emerald-500/50 cursor-pointer transition space-y-2.5 group"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Execution & Liquidity</span>
+                  <span className="text-[11px] text-slate-500">8 min read</span>
+                </div>
+                <h3 className="text-base font-bold text-white group-hover:text-emerald-300 transition">Crypto Slippage & Order Book Liquidity Explained</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  How order book depth, AMM liquidity pools, and trade size cause slippage, plus four ways to cut execution loss.
+                </p>
+                <span className="text-xs text-emerald-400 font-semibold inline-flex items-center gap-1 pt-1">
+                  Read Guide <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
+
+              <div 
+                onClick={() => navigateTo('/guides/bitcoin-satoshis-and-utxo-fees-guide')}
+                className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-amber-500/50 cursor-pointer transition space-y-2.5 group"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/10 text-amber-300 border border-amber-500/20">Bitcoin Mechanics</span>
+                  <span className="text-[11px] text-slate-500">8 min read</span>
+                </div>
+                <h3 className="text-base font-bold text-white group-hover:text-amber-300 transition">Bitcoin Satoshis, UTXOs & On-Chain Fee Guide</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Understand satoshis (sats), UTXO consolidation, and sat/vB miner fees before moving BTC to cash out.
+                </p>
+                <span className="text-xs text-amber-400 font-semibold inline-flex items-center gap-1 pt-1">
+                  Read Guide <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
+
+              <div 
+                onClick={() => navigateTo('/guides/solana-vs-ethereum-transaction-costs')}
+                className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-purple-500/50 cursor-pointer transition space-y-2.5 group"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/10 text-purple-300 border border-purple-500/20">Network Comparison</span>
+                  <span className="text-[11px] text-slate-500">7 min read</span>
+                </div>
+                <h3 className="text-base font-bold text-white group-hover:text-purple-300 transition">Solana vs. Ethereum Transaction Costs &amp; L2 Rollups</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Compare Solana lamports and priority fees against Ethereum gwei and Layer-2 rollups for DeFi swaps and transfers.
+                </p>
+                <span className="text-xs text-purple-400 font-semibold inline-flex items-center gap-1 pt-1">
+                  Read Guide <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
+
+              <div 
+                onClick={() => navigateTo('/guides/cross-border-crypto-remittances-guide')}
+                className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-cyan-500/50 cursor-pointer transition space-y-2.5 group"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Global Payments</span>
+                  <span className="text-[11px] text-slate-500">8 min read</span>
+                </div>
+                <h3 className="text-base font-bold text-white group-hover:text-cyan-300 transition">Cross-Border Crypto Transfers vs. Bank Wires</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Compare SWIFT bank wires against USDC, XRP, and Solana transfers, including local off-ramp FX spreads.
+                </p>
+                <span className="text-xs text-cyan-400 font-semibold inline-flex items-center gap-1 pt-1">
                   Read Guide <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </div>
@@ -1180,6 +1252,87 @@ export const StaticPage: React.FC<StaticPageProps> = ({ page, onNavigate }) => {
               q: 'Why does CoinRates.live include a fee slider in the converter?',
               a: 'Our converter includes an optional slippage and fee toggle (0%, 0.1%, 0.5%, 1.0%) so users can estimate real net proceeds after real-world broker fees.'
             }
+          ]} />
+        </article>
+      )}
+
+      {page === 'guide-slippage' && (
+        <article className="space-y-6 glass-panel rounded-3xl p-6 sm:p-10 border border-slate-800 shadow-2xl">
+          <div className="border-b border-slate-800 pb-4">
+            <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider">Execution &amp; Liquidity</span>
+            <h1 className="text-3xl font-black text-white mt-1">Crypto Slippage &amp; Order Book Liquidity Explained</h1>
+            <EditorialByline readTime="8 min read" updatedDate="December 2026" />
+          </div>
+          <p className="text-sm leading-relaxed">Every live cryptocurrency converter displays a reference spot price, yet when you execute a real conversion on an exchange or decentralized wallet, the final amount you receive is almost always slightly lower. Beyond explicit commissions and gas fees, the largest hidden variable in crypto execution is <strong>price slippage</strong>—the gap between the quoted midpoint and your actual fill price.</p>
+          <h2 className="text-xl font-bold text-white pt-2">1. Order Book Depth vs. AMM Liquidity Pools</h2>
+          <p className="text-sm leading-relaxed">On centralized exchanges (CEXs) like Binance or Coinbase, liquidity sits in stacked order book levels. A small 10 SOL market buy fills at the best ask with zero slippage, while a 200 SOL order consumes multiple levels and pushes your average fill price higher. On decentralized exchanges (DEXs) like Uniswap or Raydium, trades execute against Automated Market Maker (AMM) reserves governed by <em>x × y = k</em>, so larger swaps shift the pool ratio continuously during execution.</p>
+          <h2 className="text-xl font-bold text-white pt-2">2. Four Practical Ways to Cut Slippage</h2>
+          <ul className="list-disc pl-5 space-y-2 text-sm text-slate-300">
+            <li><strong>Use Limit Orders:</strong> Place maker limit orders on advanced order books instead of one-click market buys.</li>
+            <li><strong>Split Large Orders (TWAP):</strong> Break $25,000+ conversions into smaller chunks spaced over 10–30 minutes.</li>
+            <li><strong>Keep DEX Slippage Tight:</strong> Use 0.1%–0.5% slippage tolerance on major pairs and MEV-protected RPCs.</li>
+            <li><strong>Trade Peak Liquidity Hours:</strong> Spreads are tightest during US/EU market overlap (13:00–17:00 UTC).</li>
+          </ul>
+          <FaqAccordion items={[
+            { q: 'What is price slippage in cryptocurrency conversions?', a: 'Price slippage is the difference between the expected mid-market quote and your actual average execution price caused by finite liquidity.' },
+            { q: 'How much slippage tolerance should I set on a DEX swap?', a: 'For deep pairs like ETH/USDC or SOL/USDC, 0.1% to 0.5% is usually sufficient. High tolerances invite MEV sandwich bots.' },
+            { q: 'How do limit orders eliminate slippage?', a: 'A limit order only executes at your specified price or better, preventing your trade from consuming worse price levels.' }
+          ]} />
+        </article>
+      )}
+
+      {page === 'guide-satoshis' && (
+        <article className="space-y-6 glass-panel rounded-3xl p-6 sm:p-10 border border-slate-800 shadow-2xl">
+          <div className="border-b border-slate-800 pb-4">
+            <span className="text-xs font-bold text-amber-400 uppercase tracking-wider">Bitcoin Mechanics</span>
+            <h1 className="text-3xl font-black text-white mt-1">Bitcoin Satoshis, UTXOs &amp; On-Chain Fees Guide</h1>
+            <EditorialByline readTime="8 min read" updatedDate="December 2026" />
+          </div>
+          <p className="text-sm leading-relaxed">At the protocol level, Bitcoin tracks <strong>satoshis (sats)</strong> locked inside Unspent Transaction Outputs (UTXOs). Understanding how sats and UTXOs work explains why two Bitcoin transfers of the exact same dollar value can pay wildly different miner fees when you move coins to an exchange to cash out.</p>
+          <h2 className="text-xl font-bold text-white pt-2">1. Satoshis (Sats) Conversion Reference</h2>
+          <p className="text-sm leading-relaxed">One Bitcoin equals <strong>100,000,000 satoshis</strong> (1,000 sats = 0.00001 BTC; 100,000 sats = 0.001 BTC; 1,000,000 sats = 0.01 BTC). Every BTC pair page on CoinRates.live also shows a live sats-to-fiat table.</p>
+          <h2 className="text-xl font-bold text-white pt-2">2. Why UTXO Count Drives Your Miner Fee</h2>
+          <p className="text-sm leading-relaxed">Miners charge per virtual byte (vByte) of block space, not by dollar value. A single-UTXO Native SegWit send uses ~141 vBytes, whereas a 15-UTXO DCA send uses ~1,093 vBytes—costing nearly 8x more at the same sat/vB rate. Consolidate small UTXOs during quiet weekend mempool windows.</p>
+          <FaqAccordion items={[
+            { q: 'How many satoshis are in 1 Bitcoin?', a: 'There are exactly 100,000,000 satoshis in 1 BTC (1 sat = 0.00000001 BTC).' },
+            { q: 'Why does my Bitcoin fee depend on UTXOs?', a: 'Miners price block space by virtual bytes. Spending many small incoming UTXOs requires more signature data.' },
+            { q: 'When should I consolidate small Bitcoin UTXOs?', a: 'Consolidate during low-demand mempool periods (1–5 sat/vB) so future transfers stay cheap.' }
+          ]} />
+        </article>
+      )}
+
+      {page === 'guide-sol-eth' && (
+        <article className="space-y-6 glass-panel rounded-3xl p-6 sm:p-10 border border-slate-800 shadow-2xl">
+          <div className="border-b border-slate-800 pb-4">
+            <span className="text-xs font-bold text-purple-400 uppercase tracking-wider">Network Comparison</span>
+            <h1 className="text-3xl font-black text-white mt-1">Solana vs. Ethereum Transaction Costs &amp; Layer-2 Rollups</h1>
+            <EditorialByline readTime="7 min read" updatedDate="December 2026" />
+          </div>
+          <p className="text-sm leading-relaxed">Choosing which network to use when moving stablecoins or swapping tokens has a direct impact on your net conversion return. While Ethereum Layer-1 remains the deepest institutional settlement layer, Solana and Ethereum Layer-2 rollups (Arbitrum, Base, Optimism) compete on sub-cent transfer costs.</p>
+          <h2 className="text-xl font-bold text-white pt-2">1. Global Gas (Gwei) vs. Local Fee Markets (Lamports)</h2>
+          <p className="text-sm leading-relaxed">On Ethereum L1, all contracts share one global block gas limit priced in gwei (1 gwei = 0.000000001 ETH). On Solana, base fees are 5,000 lamports (0.000005 SOL) and optional priority fees only affect contended state accounts. After EIP-4844 blobs, Ethereum L2 swaps typically cost $0.01–$0.05 compared to $0.002–$0.02 on Solana.</p>
+          <FaqAccordion items={[
+            { q: 'Why are Solana transaction fees cheaper than Ethereum Layer-1?', a: 'Solana uses parallel execution and localized fee markets, keeping base transfers near fractions of a cent.' },
+            { q: 'How do Ethereum Layer-2 rollups compare to Solana on cost?', a: 'Rollups like Arbitrum, Base, and Optimism typically cost $0.005 to $0.03 per transfer while inheriting Ethereum L1 security.' },
+            { q: 'What is a lamport in Solana?', a: 'One lamport equals 0.000000001 SOL (1 billion lamports = 1 SOL).' }
+          ]} />
+        </article>
+      )}
+
+      {page === 'guide-remittances' && (
+        <article className="space-y-6 glass-panel rounded-3xl p-6 sm:p-10 border border-slate-800 shadow-2xl">
+          <div className="border-b border-slate-800 pb-4">
+            <span className="text-xs font-bold text-cyan-400 uppercase tracking-wider">Global Payments &amp; FX</span>
+            <h1 className="text-3xl font-black text-white mt-1">Cross-Border Crypto Transfers vs. Bank Wires: True FX Spreads</h1>
+            <EditorialByline readTime="8 min read" updatedDate="December 2026" />
+          </div>
+          <p className="text-sm leading-relaxed">Freelancers and remote teams compare SWIFT bank wires ($30+ wire fees and 2.5%–4% FX markups) against USDC on Solana or Ethereum L2 (&lt;$0.05 on-chain transfer). Your real savings depend on the <strong>local off-ramp FX spread</strong> when converting stablecoins into INR, EUR, ZAR, or CAD.</p>
+          <h2 className="text-xl font-bold text-white pt-2">1. Always Benchmark Against the Mid-Market Rate</h2>
+          <p className="text-sm leading-relaxed">Before accepting a payout quote, check the neutral mid-market benchmark on CoinRates.live (such as BTC/INR, BTC/ZAR, or BTC/EUR) to measure the exact percentage spread, and always confirm both sides use the same token network (Solana vs. Arbitrum vs. ERC-20).</p>
+          <FaqAccordion items={[
+            { q: 'Is sending USDC cheaper than an international SWIFT bank wire?', a: 'Yes, on-chain transfer on Solana or L2 costs pennies, though you still pay a small local off-ramp spread when withdrawing to a bank.' },
+            { q: 'What is the hidden cost in crypto cross-border transfers?', a: 'The local off-ramp FX spread (typically 0.3% to 1.8%) when converting stablecoins into local fiat currency.' },
+            { q: 'How do I check if a local crypto off-ramp rate is fair?', a: 'Compare your payout quote against the live mid-market rate on CoinRates.live to see the exact markup.' }
           ]} />
         </article>
       )}

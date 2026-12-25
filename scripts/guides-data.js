@@ -1004,6 +1004,38 @@ ${SHARED_FOOTER}
 ${SHARED_FOOTER}
         </article>
       `
+    },
+    {
+      slug: 'guides/crypto-slippage-and-liquidity-explained',
+      isArticle: true,
+      title: 'Crypto Slippage & Order Book Liquidity Explained | CoinRates',
+      desc: 'Learn how order book depth, AMM liquidity pools, and trade size cause price slippage on crypto conversions, plus practical ways to minimize execution loss.',
+      faqs: [],
+      content: `<article style="max-width: 860px; margin: 40px auto; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #cbd5e1;"><h1 style="color: #f8fafc;">Crypto Slippage &amp; Order Book Liquidity Explained</h1>${RELATED_GUIDES_HTML}${SHARED_FOOTER}</article>`
+    },
+    {
+      slug: 'guides/bitcoin-satoshis-and-utxo-fees-guide',
+      isArticle: true,
+      title: 'Bitcoin Satoshis, UTXOs & On-Chain Fee Guide | CoinRates',
+      desc: 'Understand how satoshis (sats), UTXO consolidation, and sat/vB miner fees affect real-world Bitcoin transfers and BTC-to-fiat cashouts in 2026.',
+      faqs: [],
+      content: `<article style="max-width: 860px; margin: 40px auto; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #cbd5e1;"><h1 style="color: #f8fafc;">Bitcoin Satoshis, UTXOs &amp; On-Chain Fees Guide</h1>${RELATED_GUIDES_HTML}${SHARED_FOOTER}</article>`
+    },
+    {
+      slug: 'guides/solana-vs-ethereum-transaction-costs',
+      isArticle: true,
+      title: 'Solana vs. Ethereum Fees, Speed & Execution | CoinRates',
+      desc: 'Compare Solana lamports and priority fees against Ethereum gwei and Layer-2 rollups for DeFi swaps, stablecoin transfers, and fiat off-ramps.',
+      faqs: [],
+      content: `<article style="max-width: 860px; margin: 40px auto; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #cbd5e1;"><h1 style="color: #f8fafc;">Solana vs. Ethereum Transaction Costs &amp; L2 Rollups</h1>${RELATED_GUIDES_HTML}${SHARED_FOOTER}</article>`
+    },
+    {
+      slug: 'guides/cross-border-crypto-remittances-guide',
+      isArticle: true,
+      title: 'Cross-Border Crypto Transfers & FX Costs Guide | CoinRates',
+      desc: 'Compare wire transfers against USDC, XRP, and Solana cross-border settlements, including FX spreads, local off-ramp fees, and compliance checks.',
+      faqs: [],
+      content: `<article style="max-width: 860px; margin: 40px auto; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #cbd5e1;"><h1 style="color: #f8fafc;">Cross-Border Crypto Transfers vs. Bank Wires</h1>${RELATED_GUIDES_HTML}${SHARED_FOOTER}</article>`
     }
   ];
 }

@@ -127,6 +127,10 @@ export const App: React.FC = () => {
   else if (currentPath === '/guides/cex-vs-dex-exchange-comparison') staticPageKey = 'guide-cex-dex';
   else if (currentPath === '/guides/understanding-stablecoins-pegs') staticPageKey = 'guide-stablecoins';
   else if (currentPath === '/guides/crypto-transaction-fees-and-spreads') staticPageKey = 'guide-fees';
+  else if (currentPath === '/guides/crypto-slippage-and-liquidity-explained') staticPageKey = 'guide-slippage';
+  else if (currentPath === '/guides/bitcoin-satoshis-and-utxo-fees-guide') staticPageKey = 'guide-satoshis';
+  else if (currentPath === '/guides/solana-vs-ethereum-transaction-costs') staticPageKey = 'guide-sol-eth';
+  else if (currentPath === '/guides/cross-border-crypto-remittances-guide') staticPageKey = 'guide-remittances';
   else if (currentPath.startsWith('/guides')) staticPageKey = 'guides';
 
   // Check if viewing a dedicated conversion pair page
@@ -217,6 +221,18 @@ export const App: React.FC = () => {
       } else if (staticPageKey === 'guide-fees') {
         title = 'Crypto Fees Explained: Gas, Spreads & Costs | CoinRates';
         desc = 'How zero-fee crypto apps make money on inflated bid-ask spreads. Calculate your true conversion slippage and save on trading fees.';
+      } else if (staticPageKey === 'guide-slippage') {
+        title = 'Crypto Slippage & Order Book Liquidity Explained | CoinRates';
+        desc = 'Learn how order book depth, AMM liquidity pools, and trade size cause price slippage on crypto conversions, plus practical ways to minimize execution loss.';
+      } else if (staticPageKey === 'guide-satoshis') {
+        title = 'Bitcoin Satoshis, UTXOs & On-Chain Fee Guide | CoinRates';
+        desc = 'Understand how satoshis (sats), UTXO consolidation, and sat/vB miner fees affect real-world Bitcoin transfers and BTC-to-fiat cashouts in 2026.';
+      } else if (staticPageKey === 'guide-sol-eth') {
+        title = 'Solana vs. Ethereum Fees, Speed & Execution | CoinRates';
+        desc = 'Compare Solana lamports and priority fees against Ethereum gwei and Layer-2 rollups for DeFi swaps, stablecoin transfers, and fiat off-ramps.';
+      } else if (staticPageKey === 'guide-remittances') {
+        title = 'Cross-Border Crypto Transfers & FX Costs Guide | CoinRates';
+        desc = 'Compare wire transfers against USDC, XRP, and Solana cross-border settlements, including FX spreads, local off-ramp fees, and compliance checks.';
       }
 
       document.title = title;
